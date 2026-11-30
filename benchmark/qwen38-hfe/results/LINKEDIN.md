@@ -7,11 +7,12 @@ easy task, but whether it does so **every time** — on a single RTX 3090. One 4
 48 text tasks from the official public split, 576 generations.
 
 → IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%. With the **48 tasks** as the independent unit (not the 288 rollouts),
-the task-level CI for the difference is **−5.2…+3.1 pp**. At this sample size I can't tell them apart — a
-±5 pp equivalence test actually *fails*, so this is "indistinguishable here," not "quantization is harmless."
+the task-level CI for the difference is **−5.2…+3.1 pp**. A TOST (90% CI −4.6…+2.5 pp, inside ±5) puts us
+**equivalent within ±5 pp** — though that says nothing about quantization in general, only these two 4-bit
+schemes.
 
 → At temperature 0 the answer **text** changed on ~85% of tasks, but **correctness** flipped on only ~20%.
-Text churn ≠ unreliability.
+Text churn ≠ correctness churn.
 
 → **~52% of tasks (25/48, both arms)** were never solved in 6 tries. Retries can't fix those — and where they
 help, you need a **verifier** to pick the right sample.

@@ -13,7 +13,7 @@ quantizations of the *same* MoE model. Three things fell out:
 
 1. **We cannot separate the two 4-bit quantizations at this sample size.** IQ4_XS vs Q4_K_XL: 37.5% vs
    38.5%. With the **48 tasks** as the independent unit (not the 288 rollouts), the paired-difference 95% CI
-   is **−5.2 … +3.1 pp** (cluster bootstrap); a ±5 pp equivalence test **fails**, ±8 pp passes. Absence of a
+   is **−5.2 … +3.1 pp** (cluster bootstrap); a **TOST** (90% CI −4.6 … +2.5 pp inside ±5) **establishes equivalence within ±5 pp**. Absence of a
    detected gap here is a power limit, not proof that quantization in general is harmless.
 2. **At temperature 0 the model changed its answer *text* on ~85% of tasks** across identical runs — but only
    **~20% changed whether they scored correct** (the rest flip wording, not right/wrong). That text churn is a
@@ -54,8 +54,8 @@ report pass@6 (≥1 of 6) and pass^6 (all 6), family-level "all variants solved"
 McNemar exact on the 288 rollout cells: discordant 13 vs 16, **p = 0.711**. But the **independent unit is
 the task, not the rollout** (six correlated draws each), so the honest interval is a **cluster bootstrap over
 the 48 tasks**: paired-difference 95% CI = **−5.2 … +3.1 pp** (half-width ~4.2 pp); the naive cell-level
-±3.7 pp understated it. A **TOST** equivalence test **fails at a ±5 pp margin** and only passes at ±8 pp — so
-this is *"indistinguishable at our sample size,"* not *"equal within 5 pp."* At task level (any-pass) the arms
+±3.7 pp understated it. A **TOST** (two one-sided tests at α = 0.05 — the **90% CI** of the paired difference,
+**−4.6 … +2.5 pp** — sitting inside ±5) **establishes equivalence within ±5 pp**, though not ±4 pp. At task level (any-pass) the arms
 are discordant just 2 vs 2 (McNemar p = 1.00). Per-family deltas are symmetric about zero (+12.5 ↔ −12.5). The
 data support "we cannot separate the two 4-bit schemes here," **not** "4-bit quantization never affects reliability."
 
@@ -89,7 +89,7 @@ read the ratio as ≈1). So on this model the token-inflation tax is a quant-vs-
 cost of choosing one 4-bit variant over another. A unified llama.cpp quantization study (arXiv 2601.14277) finds size/quality tradeoffs vary little among 4-bit families — though perplexity can itself hide quantization damage (arXiv 2606.03002), so a flat length ratio is not proof of full equivalence.
 
 ## 8. Where a local model sits vs the leaderboard
-DeepMind's paper ranks 18 frontier models by **family pass⁴** (all 16 rollouts of a 4-prompt family correct);
+DeepMind's paper ranks 18 frontier models (Table 4) by **family pass⁴** (all 16 rollouts of a 4-prompt family correct);
 its headline *Family Reliability Gap* = family pass@4 − family pass⁴ spans 7.6–80.1 pp, and family pass⁴
 ranges **18.6% → 92.4%** across those 18 models. Our text-only, 12-family subset — a small-n *indicative*
 number, **not** the official full-HFE metric — put
