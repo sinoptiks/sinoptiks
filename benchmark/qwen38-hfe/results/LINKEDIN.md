@@ -1,24 +1,32 @@
 # LinkedIn post (EN) — paste-ready
 
-I ran Google DeepMind's brand-new "Humanity's First Exam" (HFE) — the benchmark for whether a model gets simple questions right *every time* — on a single consumer RTX 3090. 576 generations, one Qwen3.8 MoE, two 4-bit quantizations. Three results that changed how I think about local models:
+The quant wasn't the problem. Even at temperature 0, the model changed its wording on 85% of tasks.
 
-1. The quant is not why your agent is flaky.
-IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%. Paired McNemar p = 0.711. Statistically indistinguishable. Pick your 4-bit by VRAM and speed, not fear.
+I ran Google DeepMind's new "Humanity's First Exam" (HFE) — which asks not whether a model *can* solve an
+easy task, but whether it does so **every time** — on a single RTX 3090. One 4-bit MoE, two quantizations,
+48 text tasks from the official public split, 576 generations.
 
-2. "Temperature 0 = deterministic" is a myth.
-At t=0 the model gave a DIFFERENT answer on ~85% of tasks across 6 identical runs — same for both quants. MoE expert-routing + inference-backend numerics. That is the real source of the "reliability floor" DeepMind named. Fix it with retries (pass@k), not a bigger model.
+→ IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%. With the **48 tasks** as the independent unit (not the 288 rollouts),
+the task-level CI for the difference is **−5.2…+3.1 pp**. At this sample size I can't tell them apart — a
+±5 pp equivalence test actually *fails*, so this is "indistinguishable here," not "quantization is harmless."
 
-3. The grader is a floor too.
-A whole category scored 0% — and it was mostly the scorer failing verbose-but-correct answers, not the model. I built a "smart" auto-recoverer and threw it out: it lied in both directions. Auto-scores are a lower bound. Audit your 0%s.
+→ At temperature 0 the answer **text** changed on ~85% of tasks, but **correctness** flipped on only ~20%.
+Text churn ≠ unreliability.
 
-Where does a 24 GB local model land vs frontier on HFE? Near the bottom of the band (frontier: 18.5%→90.7%). The two quants aren't separable at our sample size — which is the point: stop reading ±10% noise as signal.
+→ **~52% of tasks (25/48, both arms)** were never solved in 6 tries. Retries can't fix those — and where they
+help, you need a **verifier** to pick the right sample.
 
-Method: paired design (same tasks, same seeds), McNemar + Wilson CIs, pass@6/pass^6, run-to-run self-consistency. Everything is reproducible: raw outputs, deterministic scorer, the failed recovery attempt — CC BY 4.0. Dataset SHA-256 pinned.
+Caveats: 48 text tasks, one backend, no BF16/Q8 baseline, greedy decoding (DeepMind score at default
+decoding, so their floor is mostly sampling; mine isolates an extra, backend-only source).
 
-The interesting variable in model reliability is not bits. It's sampling and the stack you serve on.
+Full write-up, raw rollouts and a CPU notebook that reproduces every number — **link in the first comment**.
+CC BY 4.0. If a number here saved you a wasted evening, the coffee (buymeacoffee.com/sinoptiks) goes straight
+into GPU time and weekends to run every A/B twice.
 
-#LLM #Quantization #ModelEvaluation #HumanitysFirstExam #LocalLLM #Reliability #MoE #llamacpp #Unsloth
+#LocalLLM #Quantization #LLMEvaluation #llamacpp #MoE
 
-Full write-up (method, data, reproducible notebook):
+---
+**First comment (links live here, not in the post body):**
+Full write-up, raw data, reproducible notebook (CC BY 4.0):
 https://github.com/sinoptiks/sinoptiks/blob/main/benchmark/qwen38-hfe/results/ARTICLE.md
-Data mirror (CC BY 4.0) on Kaggle: https://www.kaggle.com/datasets/oleksandrkyrychenko/qwen38-hfe
+Data mirror: https://www.kaggle.com/datasets/oleksandrkyrychenko/qwen38-hfe

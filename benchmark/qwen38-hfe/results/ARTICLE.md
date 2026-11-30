@@ -3,6 +3,8 @@
 *One Qwen3.8-Flash-Next MoE, two 4-bit quantizations, 576 generations, one gaming GPU.*
 *CC BY 4.0 · dataset SHA-256 `c2d98bd…` · engine Strata 0.1.69 (llama.cpp-family), RTX 3090 24 GB.*
 
+![Four panels: the two 4-bit quants are indistinguishable (task-level CI −5.2…+3.1 pp); at t=0 the floor is the stack (85% text churn vs ~20% correctness flip); retries help a ~20% band, not the 52% floor; vs frontier family pass⁴ 18.6–92.4% as context only](figure/hfe-reliability-floor.png)
+
 ## TL;DR
 Google DeepMind just launched **Humanity's First Exam (HFE)** — a benchmark that stops asking whether
 a model *can* solve a simple task once, and asks whether it solves it **every single time** (the
@@ -141,6 +143,11 @@ CC BY 4.0), SHA-256
 `c2d98bdae2053763eb553616b89bb3dd5b3694cfeb1fbde75d4dd1d92f3f5860` (CC BY 4.0). Raw rollouts,
 deterministic scores, the audited recovery attempt, runner and scorer are released under **CC BY 4.0**;
 engine binaries are not redistributed.
+
+## Support
+If a number here saved you a wasted evening of tuning, [keep the 3090 spinning](https://www.buymeacoffee.com/sinoptiks) —
+it converts directly into electricity, weekends, and the time to run every A/B twice. Everything stays open
+(CC BY 4.0) either way.
 
 ## Links
 - Code, raw outputs, deterministic scorer, and the reproducible notebook:
