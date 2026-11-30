@@ -59,7 +59,7 @@ data support "we cannot separate the two 4-bit schemes here," **not** "4-bit qua
 
 ## 5. Result 2 — the floor is the inference stack, not the bits
 Only **15% of tasks (7/48)** produced an identical answer **text** across all 6 temperature-0 rollouts —
-and that is **the same for both quantizations**. Text churn ≠ correctness churn: wording changed on ~85% of tasks, but *scored correctness* changed on only ~20% (10/48 for A, 9/48 for B; the rest are stable all-6-correct or all-6-wrong). At temperature 0 the seeds are inert, so every run-to-run difference is inference-stack non-determinism — batch composition, prefix/paged-KV cache, reduction order — not sampling. Our best explanation for it is MoE expert routing + inference-backend numerics, consistent with cited external evidence: engine-to-engine score shifts (The Silent Hyperparameter, arXiv 2605.19537; The Good, The Bad, and The Greedy, arXiv 2407.10457), greedy-decoding non-determinism (arXiv 2408.04667), and MoE routing signatures (arXiv 2603.11114). We did **not** isolate routing (single backend, no kernel instrumentation, no `--parallel 1`/cache-off control run), so the mechanism is best-explanation, not proof; pinning it needs a dense-model or single-stream, cache-off comparison. A model can be right-and-wrong on the same "easy" prompt without the weights changing — among the quantizations we tested.
+and that is **the same for both quantizations**. Text churn ≠ correctness churn: wording changed on ~85% of tasks, but *scored correctness* changed on only ~20% (10/48 for A, 9/48 for B; the rest are stable all-6-correct or all-6-wrong). At temperature 0 the seeds are inert, so every run-to-run difference is inference-stack non-determinism — batch composition, prefix/paged-KV cache, reduction order — not sampling. Our best explanation for it is MoE expert routing + inference-backend numerics, consistent with cited external evidence: engine-to-engine score shifts (The Silent Hyperparameter, arXiv 2605.19537; The Good, The Bad, and The Greedy, arXiv 2407.10457), greedy-decoding non-determinism (arXiv 2408.04667), and MoE routing signatures (arXiv 2603.11114). We did **not** isolate routing (single backend, no kernel instrumentation, no `--parallel 1`/cache-off control run), so the mechanism is best-explanation, not proof; pinning it needs a dense-model or single-stream, cache-off comparison. A model can be right-and-wrong on the same "easy" prompt without the weights changing — among the quantizations we tested. This is orthogonal to HFE's own floor: DeepMind sample at provider-default decoding, so most of their reported gap is ordinary sampling; we ran greedy (t=0) to strip sampling out and *still* saw 85% text churn — an additional, backend-only source of unreliability.
 
 ## 6. Result 3 — the grader is a floor too
 The deterministic scorer is a **lower bound**, and a hand-audit of its **zero-scores** showed it conflates
@@ -74,7 +74,9 @@ kills short-but-correct answers — imprecise in **both** directions. So we publ
 and refuse to print a single "true" accuracy from an unvalidated grader. We applied one identical scorer to both
 arms and answer lengths are near-identical (CTIR ≈ 1.00, §7), so any verbosity false-negative should hit both
 arms *similarly* — but we did not hand-label a per-arm sample to prove the bias is equal (a 50-zero audit is
-the right next step). (This is the same format-sensitivity problem the LLM-as-a-judge literature keeps rediscovering.)
+the right next step). By contrast, DeepMind audited their own deterministic judge (Gemini 3.1 Pro, t=0) and
+found only ~3% of failed rollouts arguably correct — a low, hand-checked false-negative rate. Our scorer is
+far simpler, so its zeros stay un-audited and we publish the floor. (This is the same format-sensitivity problem the LLM-as-a-judge literature keeps rediscovering.)
 
 ## 7. Result 4 — quantization does not inflate reasoning *between 4-bit schemes*
 A strong 2026 result shows low-bit quantization can preserve accuracy while **inflating chain-of-thought
@@ -85,8 +87,10 @@ read the ratio as ≈1). So on this model the token-inflation tax is a quant-vs-
 cost of choosing one 4-bit variant over another. A unified llama.cpp quantization study (arXiv 2601.14277) finds size/quality tradeoffs vary little among 4-bit families — though perplexity can itself hide quantization damage (arXiv 2606.03002), so a flat length ratio is not proof of full equivalence.
 
 ## 8. Where a local model sits vs the leaderboard
-DeepMind's leaderboard ranks by **Family pass^4**, currently ~18.5% (bottom) to ~90.7% (top). Our
-text-only, 12-family subset — a small-n *indicative* number, **not** the official full-HFE metric — put
+DeepMind's paper ranks 18 frontier models by **family pass⁴** (all 16 rollouts of a 4-prompt family correct);
+its headline *Family Reliability Gap* = family pass@4 − family pass⁴ spans 7.6–80.1 pp, and family pass⁴
+ranges **18.6% → 92.4%** across those 18 models. Our text-only, 12-family subset — a small-n *indicative*
+number, **not** the official full-HFE metric — put
 family-level all-variants-solved at A 25% / B 17%, and task-stable pass^6 at A 27% / B 29%. **These are not
 comparable to the leaderboard's Family pass^4** — different metric (6 rollouts vs 4), different sample (a
 12-family English text subset that skews easy), and an auto-score floor — so we make **no** placement claim
@@ -132,7 +136,8 @@ compare two 4-bit schemes, not 4-bit-vs-full-precision. Auto-score is a floor wh
 similar across arms (near-equal answer lengths) but did not hand-verify per arm. Family-level numbers are small-n.
 
 ## Reproducibility
-Dataset `hfe_public_112.jsonl` (text-only 48), SHA-256
+Dataset `hfe_public_112.jsonl` (our text-only 48, drawn from DeepMind's official 112-prompt public split,
+CC BY 4.0), SHA-256
 `c2d98bdae2053763eb553616b89bb3dd5b3694cfeb1fbde75d4dd1d92f3f5860` (CC BY 4.0). Raw rollouts,
 deterministic scores, the audited recovery attempt, runner and scorer are released under **CC BY 4.0**;
 engine binaries are not redistributed.
