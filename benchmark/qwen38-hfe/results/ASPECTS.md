@@ -23,8 +23,8 @@ v2 recovery scorer, the CPU Kaggle kernel, the public Kaggle data mirror.
 | 14 | hand-audit of scorer flips | recovery precision ~75%, demotions ~0% correct | trust analysis | eval | "auto-semantic-fixing lies in both directions" | n=8/direction |
 | 15 | Chain-of-thought length (CTIR) | B/A = 1.00 mean, 1.03 median | ratio | quant/serving | "4-bit doesn't bloat reasoning (vs full-prec does)" | complements 2606.25519 |
 | 16 | pass@6 vs pass^6 | pass@6 48%; pass^6 27/29 | reliability metric | agentic | "can-solve vs can-solve-every-time" | k=6 only |
-| 17 | Family all-variants / task-stable | A 25/B 17% fam; 27/29% task | leaderboard-style | community | "a 24 GB card near the bottom of DeepMind's band" | indicative, not a rank |
-| 18 | Frontier reference (Family pass^4) | 18.5% → 90.7% | context | everyone | "frontier still stumbles at the floor" | different protocol |
+| 17 | Family all-variants / task-stable | A 25/B 17% fam; 27/29% task | reliability metric | community | "how a 24 GB 4-bit card measures on the floor" | different metric/sample — indicative, not a rank |
+| 18 | Frontier reference (family pass⁴, Table 4) | 18.6% → 92.4% | context | everyone | "frontier still stumbles at the floor" | different metric/sample — not a rank |
 | 19 | CPU Kaggle kernel | reproduces every number, stdlib only | accessibility | everyone | "re-run our whole study with no GPU" | no model inference |
 | 20 | Public Kaggle data mirror | download verified (zip) | discoverability | everyone | "data also on Kaggle" | competition entry needs identity verif |
 | 21 | Single consumer GPU + KV offload | 23.5 GB model on 24 GB card; long ctx spills | infra honesty | local-LLM | "one RTX 3090, 256K ctx" | decode drops at long ctx (separate note) |
