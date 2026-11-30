@@ -1,4 +1,4 @@
-# We ran Google DeepMind's new "Humanity's First Exam" on one RTX 3090 — the reliability floor isn't the quant's fault
+# We ran Google DeepMind's "Humanity's First Exam" on one RTX 3090 — between two 4-bit quants, the quant isn't what moved reliability
 
 *One Qwen3.8-Flash-Next MoE, two 4-bit quantizations, 576 generations, one gaming GPU.*
 *CC BY 4.0 · dataset SHA-256 `c2d98bd…` · engine Strata 0.1.69 (llama.cpp-family), RTX 3090 24 GB.*
@@ -9,11 +9,11 @@ a model *can* solve a simple task once, and asks whether it solves it **every si
 "reliability floor"). We reproduced the text split on a single consumer GPU across two 4-bit
 quantizations of the *same* MoE model. Three things fell out:
 
-1. **The quantization is not the reason a model is unreliable.** IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%,
-   paired McNemar **p = 0.711**. Indistinguishable.
+1. **Between two 4-bit quantizations, the quant isn't what moved reliability.** IQ4_XS vs Q4_K_XL:
+   37.5% vs 38.5%; paired McNemar **p = 0.711** (paired-difference 95% CI ≈ ±3.7pp). We detect no gap — not a proof that quantization *in general* is safe, only that at 4-bit these two schemes are indistinguishable.
 2. **At temperature 0 the model changed its answer on ~85% of tasks** across repeated identical runs —
-   the *physical basis* of DeepMind's reliability floor is MoE routing + inference-backend numerics,
-   not the weights' bit-width.
+   a reliability floor whose *best explanation* is MoE routing + inference-backend numerics, not the
+   weights' bit-width.
 3. **The grader is a floor too.** A whole "0%" category was a scoring artifact, not a capability gap.
 
 Practical takeaway: budget for **retries (pass@k)**, not for a "bigger" quant.
@@ -45,20 +45,15 @@ pass@6 (≥1 of 6) and pass^6 (all 6); family-level "all variants solved"; and r
 | UD-IQ4_XS | 37.5% | 32.1 – 43.2 | 48% | 27% |
 | UD-Q4_K_XL | 38.5% | 33.1 – 44.3 | 48% | 29% |
 
-McNemar exact: discordant 13 vs 16, **p = 0.711**. Per-family deltas are symmetric about zero
-(+12.5 ↔ −12.5): where one quant leads, the other leads elsewhere. There is no reliability gap
-between a "smaller" and a "larger" 4-bit scheme on this model.
+McNemar exact: discordant 13 vs 16, **p = 0.711**. Paired-difference 95% CI ≈ **−3.7pp … +3.7pp** —
+this bounds any A-vs-B reliability gap below ~4pp; note this is *not* the per-arm Wilson CI (for paired items, the paired CI is the relevant one). Per-family deltas are symmetric about zero (+12.5 ↔ −12.5): where one quant leads, the other leads elsewhere. There is no reliability gap between a "smaller" and a "larger" 4-bit scheme **at this granularity** on this model.
 
 ## 5. Result 2 — the floor is physics, not bits
 Only **15% of tasks (7/48)** produced an identical answer text across all 6 temperature-0 rollouts —
-and that is **the same for both quantizations**. The variance is MoE expert-routing + inference-backend
-numerics (custom CUDA kernels, prefix caching, batch-dependent reductions), which is documented to move
-benchmark scores by many points across engines. **This is the mechanism under DeepMind's "reliability
-floor":** a model can be right-and-wrong on the same "easy" prompt without the weights changing at all.
-The quant is the wrong variable to tune. The non-determinism is documented independently of quantization: across inference engines (The Silent Hyperparameter, arXiv 2605.19537; The Good, The Bad, and The Greedy, arXiv 2407.10457), within greedy decoding itself (arXiv 2408.04667), and from MoE expert routing (arXiv 2603.11114).
+and that is **the same for both quantizations**. Our best explanation is MoE expert routing + inference-backend numerics (custom CUDA kernels, prefix caching, batch-dependent reductions), consistent with — and cited to — external evidence: engine-to-engine score shifts (The Silent Hyperparameter, arXiv 2605.19537; The Good, The Bad, and The Greedy, arXiv 2407.10457), greedy-decoding non-determinism (arXiv 2408.04667), and MoE routing signatures (arXiv 2603.11114). Within our single backend we did not instrument routing directly; the claim is best-explanation, not proof. A model can be right-and-wrong on the same "easy" prompt without the weights changing at all. The quant is the wrong variable to tune.
 
 ## 6. Result 3 — the grader is a floor too
-The deterministic scorer is a **lower bound**, and a hand-audit of its disagreements showed it conflates
+The deterministic scorer is a **lower bound**, and a hand-audit of its **zero-scores** showed it conflates
 three different things:
 - **Correct but verbose (false negative).** Gold: *"possible due to time-zone differences on New Year's Eve."*
   Model: *"…Sydney and your hometown are in different time zones… near the New Year boundary."* Auto-scored 0.
@@ -82,7 +77,8 @@ DeepMind's leaderboard ranks by **Family pass^4**, currently ~18.5% (bottom) to 
 text-only, 12-family subset — a small-n *indicative* number, **not** the official full-HFE metric — put
 family-level all-variants-solved at A 25% / B 17%, and task-stable pass^6 at A 27% / B 29%. Read
 directionally: a 24 GB, single-GPU, 4-bit MoE lands near the **bottom band** of frontier HFE scores,
-and the two quantizations are not separable at our sample size. (Protocol differs — 12 text families,
+and the two quantizations are not separable at our sample size. Family-level A 25 / B 17 (n=12) is
+untested context only — task-level pass^6 is the tested comparison. (Protocol differs — 12 text families,
 6 rollouts, auto-score floor, one llama.cpp-family backend — so treat as context, not a rank.)
 
 ## 9. Related work
