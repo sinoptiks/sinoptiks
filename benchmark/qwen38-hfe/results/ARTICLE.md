@@ -55,7 +55,7 @@ and that is **the same for both quantizations**. The variance is MoE expert-rout
 numerics (custom CUDA kernels, prefix caching, batch-dependent reductions), which is documented to move
 benchmark scores by many points across engines. **This is the mechanism under DeepMind's "reliability
 floor":** a model can be right-and-wrong on the same "easy" prompt without the weights changing at all.
-The quant is the wrong variable to tune.
+The quant is the wrong variable to tune. The non-determinism is documented independently of quantization: across inference engines (The Silent Hyperparameter, arXiv 2605.19537; The Good, The Bad, and The Greedy, arXiv 2407.10457), within greedy decoding itself (arXiv 2408.04667), and from MoE expert routing (arXiv 2603.11114).
 
 ## 6. Result 3 — the grader is a floor too
 The deterministic scorer is a **lower bound**, and a hand-audit of its disagreements showed it conflates
@@ -72,10 +72,10 @@ problem the LLM-as-a-judge literature keeps rediscovering.)
 
 ## 7. Result 4 — quantization does not inflate reasoning *between 4-bit schemes*
 A strong 2026 result shows low-bit quantization can preserve accuracy while **inflating chain-of-thought
-length** (the CoT Token Inflation Ratio), measured *quantized vs full-precision*. Between our two 4-bit
+length** (the CoT Token Inflation Ratio), measured *quantized vs full-precision* (arXiv 2606.25519). Between our two 4-bit
 schemes, reasoning length was flat: inflation ratio **B/A = 1.00 (mean) / 1.03 (median)** (medians 4120 vs
 4227 chars). So on this model the token-inflation tax is a quant-vs-full-precision effect, not a
-cost of choosing one 4-bit variant over another.
+cost of choosing one 4-bit variant over another. A unified llama.cpp quantization study (arXiv 2601.14277) finds size/quality tradeoffs vary little among 4-bit families — though perplexity can itself hide quantization damage (arXiv 2606.03002), so a flat length ratio is not proof of full equivalence.
 
 ## 8. Where a local model sits vs the leaderboard
 DeepMind's leaderboard ranks by **Family pass^4**, currently ~18.5% (bottom) to ~90.7% (top). Our
@@ -109,7 +109,7 @@ Citations verified against the arXiv API; a fuller annotated list is in `results
 ## 10. Takeaways for practitioners
 - Pick your 4-bit quant by **VRAM and speed**, not by fear of losing reliability — it didn't move here.
 - Don't trust temperature-0 determinism. If correctness matters, **sample k and vote / retry** (pass@k).
-- Report **reliability (pass^k, run-to-run agreement)** next to accuracy — it is the thing that bites agents.
+- Report **reliability (pass^k, run-to-run agreement)** next to accuracy — it is the thing that bites agents. Also: pass@k overstates a single-shot deployment (arXiv 2510.08325), and sampling-to-vote has a real cost to budget (arXiv 2601.02970).
 - Treat auto-scores as a **floor**; audit the failures before believing a "0%".
 
 ## 11. Limitations
