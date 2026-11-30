@@ -19,5 +19,6 @@ The interesting variable in model reliability is not bits. It's sampling and the
 
 #LLM #Quantization #ModelEvaluation #HumanitysFirstExam #LocalLLM #Reliability #MoE #llamacpp #Unsloth
 
-Full write-up (method, data, runnable Kaggle kernel):
+Full write-up (method, data, reproducible notebook):
 https://github.com/sinoptiks/sinoptiks/blob/main/benchmark/qwen38-hfe/results/ARTICLE.md
+Data mirror (CC BY 4.0) on Kaggle: https://www.kaggle.com/datasets/oleksandrkyrychenko/qwen38-hfe

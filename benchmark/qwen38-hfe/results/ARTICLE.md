@@ -113,8 +113,10 @@ deterministic scores, the audited recovery attempt, runner and scorer are releas
 engine binaries are not redistributed.
 
 ## Links
-- Code, raw outputs, deterministic scorer, and the CPU Kaggle kernel:
+- Code, raw outputs, deterministic scorer, and the reproducible notebook:
   https://github.com/sinoptiks/sinoptiks/tree/main/benchmark/qwen38-hfe
+- Data mirror (CC BY 4.0) on Kaggle:
+  https://www.kaggle.com/datasets/oleksandrkyrychenko/qwen38-hfe
 - This article (rendered):
   https://github.com/sinoptiks/sinoptiks/blob/main/benchmark/qwen38-hfe/results/ARTICLE.md
 
