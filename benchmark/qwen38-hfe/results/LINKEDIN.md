@@ -1,33 +1,25 @@
-# LinkedIn post (EN) — paste-ready
+# LinkedIn post (EN) — paste-ready  (body has no markdown; first comment carries the links + coffee)
 
 The quant wasn't the problem. Even at temperature 0, the model changed its wording on 85% of tasks.
 
-I ran Google DeepMind's new "Humanity's First Exam" (HFE) — which asks not whether a model *can* solve an
-easy task, but whether it does so **every time** — on a single RTX 3090. One 4-bit MoE, two quantizations,
-48 text tasks from the official public split, 576 generations.
+I ran DeepMind's new "Humanity's First Exam" (HFE), which asks whether a model solves an easy task every time, on one RTX 3090. One 4-bit MoE, two quantizations, 48 text tasks, 576 generations.
 
-→ IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%. With the **48 tasks** as the independent unit (not the 288 rollouts),
-the task-level CI for the difference is **−5.2…+3.1 pp**. A TOST (90% CI −4.6…+2.5 pp, inside ±5) puts us
-**equivalent within ±5 pp** — though that says nothing about quantization in general, only these two 4-bit
-schemes.
+→ IQ4_XS vs Q4_K_XL: 37.5% vs 38.5%. Task-level CI for the difference: −5.2…+3.1 pp. We can't tell them apart (a TOST at ±5 pp passes, margin chosen post hoc).
 
-→ At temperature 0 the answer **text** changed on ~85% of tasks, but **correctness** flipped on only ~20%.
-Text churn ≠ correctness churn.
+→ At t=0 the answer text changed on ~85% of tasks, but correctness flipped on only ~20% of tasks.
 
-→ **~52% of tasks (25/48, both arms)** were never solved in 6 tries. Retries can't fix those — and where they
-help, you need a **verifier** to pick the right sample.
+→ 52% of tasks (25/48) were never solved in 6 tries. Retries can't fix those; where they help, you need a verifier.
 
-Caveats: 48 text tasks, one backend, no BF16/Q8 baseline, greedy decoding (DeepMind score at default
-decoding, so their floor is mostly sampling; mine isolates an extra, backend-only source).
+Caveats: 48 text tasks, one backend, no BF16/Q8 baseline, greedy decoding.
 
-Full write-up, raw rollouts and a CPU notebook that reproduces every number — **link in the first comment**.
-CC BY 4.0. If a number here saved you a wasted evening, the coffee (buymeacoffee.com/sinoptiks) goes straight
-into GPU time and weekends to run every A/B twice.
+Write-up, raw rollouts, notebook (CC BY 4.0): first comment.
 
 #LocalLLM #Quantization #LLMEvaluation #llamacpp #MoE
 
 ---
-**First comment (links live here, not in the post body):**
+FIRST COMMENT (paste as the comment, not in the body):
+
 Full write-up, raw data, reproducible notebook (CC BY 4.0):
 https://github.com/sinoptiks/sinoptiks/blob/main/benchmark/qwen38-hfe/results/ARTICLE.md
 Data mirror: https://www.kaggle.com/datasets/oleksandrkyrychenko/qwen38-hfe
+☕ keep the 3090 spinning: https://www.buymeacoffee.com/sinoptiks
