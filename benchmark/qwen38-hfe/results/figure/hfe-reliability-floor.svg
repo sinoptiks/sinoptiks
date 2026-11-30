@@ -13,40 +13,41 @@
   <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-11-30 · single RTX 3090 · Strata 0.1.69 · CC BY 4.0</text>
   <text x="1560" y="64" font-size="16" fill="#5f7086" text-anchor="end">48 tasks / 12 families · n=6 rollouts · greedy t=0</text>
 
-  <!-- ===== PANEL A: equivalent within ±5pp ===== -->
+  <!-- ===== PANEL A: cannot separate (A-B difference interval) ===== -->
   <rect x="40" y="110" width="740" height="340" rx="14" fill="#161f2e" stroke="#243044"/>
-  <text x="64" y="142" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">EQUIVALENT WITHIN ±5pp AT THIS n</text>
+  <text x="64" y="142" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">CANNOT SEPARATE THE TWO 4-BIT QUANTS</text>
   <text x="64" y="166" font-size="15" fill="#5f7086">accuracy over 48 HFE text tasks, n=6 rollouts each</text>
   <text x="756" y="166" font-size="13" fill="#5f7086" text-anchor="end">teal = IQ4_XS · violet = Q4_K_XL</text>
-  <text x="756" y="186" font-size="13" fill="#5f7086" text-anchor="end">whiskers = per-arm Wilson 95% CI</text>
 
-  <!-- bars, scale 6px/%, x0=300 -->
   <text x="292" y="222" font-size="16" fill="#cdd8e6" text-anchor="end">IQ4_XS</text>
   <rect x="300" y="204" width="225" height="24" rx="3" fill="#2ee6d6"/>
-  <line x1="492.6" y1="216" x2="559.2" y2="216" stroke="#cdd8e6" stroke-width="2"/>
-  <line x1="492.6" y1="209" x2="492.6" y2="223" stroke="#cdd8e6" stroke-width="2"/>
-  <line x1="559.2" y1="209" x2="559.2" y2="223" stroke="#cdd8e6" stroke-width="2"/>
-  <text x="645" y="222" font-size="16" font-weight="700" fill="#2ee6d6">37.5%</text>
+  <text x="533" y="222" font-size="16" font-weight="700" fill="#2ee6d6">37.5%</text>
 
   <text x="292" y="266" font-size="16" fill="#cdd8e6" text-anchor="end">Q4_K_XL</text>
   <rect x="300" y="248" width="231" height="24" rx="3" fill="#9d8bff"/>
-  <line x1="498.6" y1="260" x2="565.8" y2="260" stroke="#cdd8e6" stroke-width="2"/>
-  <line x1="498.6" y1="253" x2="498.6" y2="267" stroke="#cdd8e6" stroke-width="2"/>
-  <line x1="565.8" y1="253" x2="565.8" y2="267" stroke="#cdd8e6" stroke-width="2"/>
-  <text x="651" y="266" font-size="16" font-weight="700" fill="#9d8bff">38.5%</text>
+  <text x="539" y="266" font-size="16" font-weight="700" fill="#9d8bff">38.5%</text>
 
-  <text x="64" y="320" font-size="16" fill="#cdd8e6">McNemar exact (288 cells): 13 vs 16 · p = 0.711</text>
-  <text x="64" y="348" font-size="16" fill="#cdd8e6">Paired diff (A-B) 95% CI: -5.2 ... +3.1 pp (task bootstrap)</text>
-  <text x="64" y="376" font-size="16" fill="#2ee6d6">TOST: 90% CI -4.6 ... +2.5 pp lies inside ±5 pp</text>
-  <rect x="64" y="394" width="330" height="34" rx="10" fill="#0e2a2e" stroke="#2ee6d6"/>
-  <text x="229" y="417" font-size="17" font-weight="700" fill="#2ee6d6" text-anchor="middle">Equivalent within ±5 pp</text>
+  <text x="64" y="312" font-size="15" fill="#cdd8e6">McNemar p = 0.711 · task-level A-B difference interval:</text>
+  <!-- diff axis x = 528 + pp*38, range -6..+4 -->
+  <line x1="300" y1="343" x2="680" y2="343" stroke="#243044" stroke-width="2"/>
+  <rect x="330.4" y="336" width="315.4" height="14" rx="5" fill="#2ee6d6" fill-opacity="0.28"/>
+  <rect x="353.2" y="336" width="269.8" height="14" rx="5" fill="#2ee6d6"/>
+  <line x1="528" y1="328" x2="528" y2="358" stroke="#eef3fb" stroke-width="2"/>
+  <circle cx="488.5" cy="343" r="5" fill="#0b1018" stroke="#eef3fb" stroke-width="2"/>
+  <g font-size="12" text-anchor="middle">
+    <text x="330" y="371" fill="#cdd8e6">-5.2</text>
+    <text x="528" y="371" fill="#eef3fb">0</text>
+    <text x="646" y="371" fill="#cdd8e6">+3.1</text>
+  </g>
+  <text x="64" y="392" font-size="13" fill="#5f7086">outer 95% CI -5.2..+3.1 · inner 90% CI -4.6..+2.5 · straddles 0 (cluster bootstrap)</text>
+  <rect x="64" y="402" width="392" height="34" rx="10" fill="#0e2a2e" stroke="#2ee6d6"/>
+  <text x="260" y="425" font-size="16" font-weight="700" fill="#2ee6d6" text-anchor="middle">Equivalent within ±5 pp · post-hoc TOST</text>
 
   <!-- ===== PANEL B: at t=0 the floor is the stack ===== -->
   <rect x="820" y="110" width="740" height="340" rx="14" fill="#161f2e" stroke="#243044"/>
   <text x="844" y="142" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">AT t=0 THE FLOOR IS THE STACK, NOT THE BITS</text>
   <text x="844" y="166" font-size="15" fill="#5f7086">wording vs right/wrong across 6 greedy rollouts (both arms)</text>
 
-  <!-- bars, scale 4px/%, x0=1140 -->
   <text x="1132" y="218" font-size="15" fill="#cdd8e6" text-anchor="end">Changed wording</text>
   <rect x="1140" y="200" width="340" height="26" rx="3" fill="#2ee6d6"/>
   <text x="1488" y="218" font-size="16" font-weight="700" fill="#2ee6d6">85%</text>
@@ -65,7 +66,6 @@
   <text x="64" y="502" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">RETRIES HELP A BAND, NOT THE FLOOR</text>
   <text x="64" y="526" font-size="15" fill="#5f7086">pass@k vs pass^k on the same 48 tasks</text>
 
-  <!-- bars, scale 4px/%, x0=300 -->
   <rect x="396" y="552" width="104" height="76" fill="#e7b75f" fill-opacity="0.12" stroke="#e7b75f" stroke-dasharray="5 4"/>
   <text x="300" y="560" font-size="15" fill="#cdd8e6">pass@6 (>=1 of 6)</text>
   <rect x="300" y="574" width="192" height="22" rx="3" fill="#2ee6d6"/>
