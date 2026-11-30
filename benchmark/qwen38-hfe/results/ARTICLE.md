@@ -86,14 +86,25 @@ and the two quantizations are not separable at our sample size. (Protocol differ
 6 rollouts, auto-score floor, one llama.cpp-family backend — so treat as context, not a rank.)
 
 ## 9. Related work
-| Work (2026) | Tie to this note |
+Citations verified against the arXiv API; a fuller annotated list is in `results/RELATED_WORK.md`.
+
+| Work (arXiv) | Tie to this note |
 |---|---|
-| *Humanity's First Exam* — DeepMind | the benchmark; "reliability floor" framing |
-| *Quantization Inflates Reasoning* (EMNLP 2026, arXiv 2606.25519) | CTIR; we add a 4-bit-vs-4-bit null result |
-| *The Silent Hyperparameter* (arXiv 2605.19537) | backend shifts scores up to 16.6pp — explains our t=0 non-determinism |
-| *Non-Determinism of "Deterministic" Settings* (arXiv 2408.04667) | foundational for the t=0 finding |
-| Judge/scoring-bias & grader non-determinism (arXiv 2605.16023, 2506.22316, 2606.26185) | validate the scoring-artifact section |
-| *Quantifying Uncertainty in Benchmark Scores* (arXiv 2410.03492) | the Wilson/paired framing |
+| *Humanity's First Exam* — DeepMind (blog/dataset) | the benchmark; "reliability floor" framing |
+| Quantization Inflates Reasoning — 2606.25519 | CTIR (quant vs full-prec); we add a 4-bit-vs-4-bit null |
+| Which Quantization Should I Use? (llama.cpp) — 2601.14277 | picking a quant by VRAM/speed |
+| Perplexity Can Miss SAE Feature Damage Under Quantization — 2606.03002 | standard metrics have blind spots |
+| The Silent Hyperparameter — 2605.19537 | inference backends shift scores (up to ~16pp) |
+| Non-Determinism of "Deterministic" LLM Settings — 2408.04667 | the t=0 non-determinism finding |
+| The Good, The Bad, and The Greedy — 2407.10457 | evaluation must not ignore non-determinism |
+| Task-Conditioned Routing Signatures in Sparse MoE — 2603.11114 | MoE routing as the instability source |
+| Towards Reproducible LLM Evaluation — 2410.03492 | the Wilson / paired-uncertainty framing |
+| Grader Non-Determinism — 2606.26185 | graders are themselves non-deterministic |
+| Format-Induced Inconsistency in LLM-as-a-Judge — 2605.16023 | verbose-but-correct false negatives |
+| Evaluating Scoring Bias in LLM-as-a-Judge — 2506.22316 | scoring bias |
+| Beyond Pass@k: Breadth-Depth Metrics — 2510.08325 | the pass^k framing |
+| Reliability-Aware Adaptive Self-Consistency — 2601.02970 | cost of sampling-to-vote (retries) |
+| A Taxonomy for Data Contamination in LLMs — 2407.08716 | caveat on any public benchmark score |
 
 ## 10. Takeaways for practitioners
 - Pick your 4-bit quant by **VRAM and speed**, not by fear of losing reliability — it didn't move here.
