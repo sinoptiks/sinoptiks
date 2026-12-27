@@ -17,7 +17,7 @@
 | NemoChonk-Nano 95B — **streaming**, chonk.cpp best pack | 1472–2262 | 78 → ~165 (in-model MTP) | 6/7 | 22–26 Dec, drop_caches |
 | NemoChonk-Nano 95B — **streaming**, Strata Ultra pinned | **2550** long-prompt best (2797 at 4K) | 52.9 → 128.8 (DMTP5) | — | 26 Dec |
 | **Qwen4-35B-A3B — resident, baseline** | **6708** (16K bench) · 5055–6088 (depth 90→30%) | **218.1** (battery median) | 6/7 | 27 Dec |
-| **Qwen4-35B-A3B — resident, tuned (+11.6–20.6%)** | **6082–7487** | 215.4 (battery answers byte-identical; at 26K: same conclusions, different bytes) | 6/7 | 27 Dec |
+| **Qwen4-35B-A3B — resident, tuned (+11.6–20.6%)** | **6082–7487** | 215.1 (battery answers byte-identical, matched params; at 26K pilot: same conclusions, different bytes) | 6/7 | 27 Dec |
 
 Decode on the resident MoE is content-dependent (prompt-lookup draft acceptance 53→72% ⇒ 203→330 t/s live); the single-number columns are medians, the ranges are in Part 2.
 
@@ -33,15 +33,18 @@ benchmark/qwen435b-3090/
 ├── qwen435b-infographic.png         ← part 2 visual (1600×1000)
 ├── qwen435b-infographic.svg         ← its source
 ├── RESULTS.md                       ← per-run appendix: calibration, bench, battery, depth, sha256
-└── raw/                             ← battery JSONs (baseline + tuned), depth CSVs (incl. the trap-evidence
-                                       first run), qwen435b calibration logs (tar.gz), NemoChonk Strata-run
-                                       master.log, identity16k-20261227-224312/ (the 26K byte-identity test:
-                                       6 responses, VERDICT.md FAIL, engine logs, reproducible prompts)
+└── raw/                             ← THE A/B BATTERY PAIR: battery-articleparams-baseline.json (218.1 median,
+                                       effort-null) ↔ battery-tuned.json (215.1) — plus battery-xhigh-exploration.json
+                                       (day's first run, effort xhigh: NOT the A/B baseline; a second audit tripped
+                                       on exactly this mispairing, see Part 2 Act I). Depth CSVs (incl. the
+                                       trap-evidence first run), calibration logs (tar.gz), NemoChonk Strata-run
+                                       master.log, identity16k-20261227-224312/ (26K identity pilot + script:
+                                       6 responses, VERDICT.md FAIL, engine logs, exact prompts, run_identity_16k.sh)
 ```
 
 ## What is and is not certified
 
-- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length** (21/21 byte-identical) and the measured **identity boundary** (at ~26K prompts: byte-divergence past a 5–18% shared prefix, identical conclusions in 3/3 probes — `raw/identity16k-20261227-224312/`); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
+- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length on the matched request-params pair** (21/21 finals *and* 21/21 reasoning streams; the second audit's 6/21 alarm was a mispaired xhigh-effort run — both files ship, pairing documented); the measured **identity boundary** (at ~26K prompts, single-run pilot: byte-divergence past a 5–18% shared prefix, identical conclusions in 3/3 probes — `raw/identity16k-20261227-224312/`); determinism (every battery task stable across 3 reps 7/7 in both files; cross-restart reasoning prefix 1392/1392); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
 - **Not certified:** recall/quality at 235K tokens; perplexity (no `prompt_logprobs` on this server); the exact-bus-limit claim (the 2550–2797 ceiling is *observed*, not a bus measurement); the 80–90% cloud-token saving is a billing estimate, not a controlled A/B; any cross-box generalization.
 - **Retention note:** the standard-bench raw JSON was not retained (numbers transcribed live); everything else listed in `raw/` is the actual artifact set.
 - **Cross-article caution:** the chonk.cpp cold campaign used `drop_caches`; this campaign does not (weights pinned; cold = unique-nonce prompts). Do not mix the tables.

@@ -17,7 +17,7 @@
 
   <text x="40" y="30" font-size="13" letter-spacing="3" fill="#2ee6d6">PART 2 OF 2 · THE MECHANISM</text>
   <text x="40" y="62" font-size="34" font-weight="700" fill="#eef3fb">One knob, one decode range, and the setup I kept</text>
-  <text x="40" y="90" font-size="20" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · cold prompts · temp 0 · median-3 · +19% prefill from one knob · identity: ≤1-chunk exact, 26K: same answers, different bytes</text>
+  <text x="40" y="90" font-size="20" fill="#8ea0b8">Qwen4-35B-A3B · 256K · RTX 3090 · temp 0 · median-3 · +19% prefill, one knob · battery 21/21 bytes identical (matched params) · 26K: same conclusions</text>
   <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · temp 0 · median-3</text>
   <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94</text>
 
@@ -41,7 +41,7 @@
   <text x="64" y="384" font-size="15" fill="#f85149">answer-changing knobs</text>
   <text x="312" y="384" font-size="13" fill="#f85149">never tried — by design</text>
 
-  <text x="64" y="418" font-size="13.5" fill="#5f7086">29 runs · 16 min · noise 1.3% · keep ≥ +3.0% · preset 89cc1e2b · class <tspan font-weight="700" fill="#2ee6d6">EXACT</tspan> — 21/21 bytes identical</text>
+  <text x="64" y="418" font-size="13.5" fill="#5f7086">29 runs · 16 min · noise 1.3% · keep ≥ +3.0% · preset 89cc1e2b · class <tspan font-weight="700" fill="#2ee6d6">EXACT</tspan> · battery 21/21 bytes (matched request params)</text>
 
   <!-- ============ PANEL B: depth ============ -->
   <rect x="820" y="106" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
@@ -81,7 +81,7 @@
   <text x="64" y="563" font-size="15" fill="#9d8bff">cold probes</text>
   <rect x="280" y="544" width="187" height="26" rx="4" fill="#9d8bff"/><text x="477" y="562" font-size="14" fill="#eef3fb">145–170 · diverse corpus, 30–90% depth</text>
   <text x="64" y="613" font-size="15" fill="#3fb950">agentic battery</text>
-  <rect x="280" y="594" width="237" height="26" rx="4" fill="#3fb950"/><text x="527" y="612" font-size="14" fill="#eef3fb">215.4 median · t=0, seed 42</text>
+  <rect x="280" y="594" width="237" height="26" rx="4" fill="#3fb950"/><text x="527" y="612" font-size="14" fill="#eef3fb">215.1 median · t=0, seed 42</text>
   <text x="64" y="663" font-size="15" fill="#e7b75f">live · accept 53%</text>
   <rect x="280" y="644" width="223" height="26" rx="4" fill="#e7b75f"/><text x="513" y="662" font-size="14" fill="#eef3fb">202.7 t/s</text>
   <text x="64" y="713" font-size="15" fill="#2ee6d6">live · accept 72%</text>
@@ -118,7 +118,7 @@
   <text x="1300" y="586" font-size="14" fill="#8ea0b8">cloud tokens per finished task</text>
   <text x="1300" y="606" font-size="14" fill="#8ea0b8">vs solo-cloud, same job</text>
   <line x1="1300" y1="622" x2="1544" y2="622" stroke="#243044"/>
-  <text x="1300" y="646" font-size="12.5" fill="#eef3fb">✓ no-FS: injections can't act</text>
+  <text x="1300" y="646" font-size="12.5" fill="#eef3fb">no-FS limits, not blocks — plans can smuggle</text>
   <text x="1312" y="664" font-size="11.5" fill="#5f7086">arXiv:2302.12173 · 2309.15817</text>
   <text x="1300" y="686" font-size="12.5" fill="#eef3fb">✓ plan-vs-reality kills confabulation</text>
   <text x="1312" y="704" font-size="11.5" fill="#5f7086">2309.11495 · 2305.14325 · 2406.04692</text>
@@ -129,7 +129,7 @@
   <!-- ============ conclusion cards ============ -->
   <rect x="40" y="806" width="494" height="130" rx="14" fill="#161f2e" stroke="#3fb950" stroke-opacity="0.55"/>
   <text x="64" y="838" font-size="16" font-weight="700" fill="#3fb950" letter-spacing="1.5">RESIDENCY DECIDES THE REGIME</text>
-  <text x="64" y="866" font-size="14" fill="#eef3fb">Streaming 95B = PCIe-bound prefill (1.5–2.3K). Resident 35B/3B</text>
+  <text x="64" y="866" font-size="14" fill="#eef3fb">Streaming 95B = PCIe-bound prefill (obs. ceiling 2.55–2.8K). Resident 35B/3B</text>
   <text x="64" y="888" font-size="14" fill="#eef3fb">= compute-bound (6.1–7.5K): the regime picks the arithmetic.</text>
   <text x="64" y="912" font-size="14" fill="#3fb950">my rule survived; my sentence didn't.</text>
 
@@ -142,7 +142,7 @@
   <rect x="1068" y="806" width="494" height="130" rx="14" fill="#161f2e" stroke="#e7b75f" stroke-opacity="0.55"/>
   <text x="1092" y="838" font-size="16" font-weight="700" fill="#e7b75f" letter-spacing="1.5">THE INSTRUMENT LIED — AUDIT IT</text>
   <text x="1092" y="866" font-size="14" fill="#eef3fb">CPT 2.55 (short probe) vs 2.82 (at scale): every depth was 10%</text>
-  <text x="1092" y="888" font-size="14" fill="#eef3fb">shallow until recalibrated (→ ±0.3%). Second time this series;</text>
+  <text x="1092" y="888" font-size="14" fill="#eef3fb">shallow until recalibrated (→ ±0.2%). Second time this series;</text>
   <text x="1092" y="912" font-size="14" fill="#e7b75f">calibrate constants where you measure — twice.</text>
 
   <text x="40" y="972" font-size="14" fill="#5f7086">No PPL — the server exposes no token logprobs, and I refuse to fake it.</text>

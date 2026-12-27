@@ -112,7 +112,7 @@
 
   <rect x="1068" y="830" width="492" height="130" rx="14" fill="#161f2e" stroke="#9d8bff" stroke-opacity="0.55"/>
   <text x="1092" y="862" font-size="16" font-weight="700" fill="#9d8bff" letter-spacing="1.5">→ PART 2: THE MECHANISM</text>
-  <text x="1092" y="888" font-size="14" fill="#eef3fb">One knob, +19%, class exact — 21/21 bytes.</text>
+  <text x="1092" y="888" font-size="14" fill="#eef3fb">One knob, +19%, class exact — 21/21 bytes (matched params).</text>
   <text x="1092" y="908" font-size="14" fill="#eef3fb">Decode is a range: 145–330, acceptance says which.</text>
   <text x="1092" y="930" font-size="14" fill="#9d8bff">And the setup I keep: architect + local builder.</text>
 
