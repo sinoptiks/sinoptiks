@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Cantarell, 'DejaVu Sans', 'Segoe UI', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#101725"/><stop offset="1" stop-color="#0b1018"/></linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3fb950"/><stop offset="1" stop-color="#2ee6d6"/></linearGradient>
+    <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#46c95b"/><stop offset="1" stop-color="#1a5f2a"/></linearGradient>
+    <linearGradient id="tw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#39dcd0"/><stop offset="1" stop-color="#146b63"/></linearGradient>
+    <marker id="arb" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#e7b75f"/></marker>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="6" fill="url(#ac)"/>
+
+  <!-- header -->
+  <text x="40" y="52" font-size="13" letter-spacing="3" fill="#2ee6d6">PART 1 OF 2 · THE RULE AND ITS BOUNDARY</text>
+  <text x="1560" y="52" font-size="13" fill="#5f7086" text-anchor="end">RTX 3090 24 GB · CUDA 13.5 · temp 0 · median-3 · cold prompts · Dec 2026</text>
+  <text x="40" y="98" font-size="34" font-weight="700" fill="#eef3fb">Two species of MoE on one 3090: the streaming wall, and the resident doubling</text>
+  <text x="40" y="130" font-size="16.5" fill="#8ea0b8">Mistral's 95B Nano, served by two engines, hits a 2550 t/s ceiling. A 35B/3B resident MoE runs 6708 t/s on the same card — before tuning.</text>
+
+  <!-- ============ PANEL A: physics ============ -->
+  <rect x="40" y="150" width="740" height="320" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="64" y="184" font-size="16" font-weight="700" letter-spacing="2" fill="#eef3fb">PHYSICS — WHAT RESIDENCY CHANGES</text>
+
+  <text x="64" y="214" font-size="12.5" letter-spacing="1.5" fill="#f85149">STREAMING — EXPERTS DON'T FIT</text>
+  <rect x="64" y="226" width="150" height="84" rx="10" fill="#101725" stroke="#243044"/>
+  <text x="139" y="262" font-size="13" fill="#eef3fb" text-anchor="middle">GPU 24 GB</text>
+  <text x="139" y="282" font-size="11.5" fill="#8ea0b8" text-anchor="middle">~3–7B active</text>
+  <line x1="214" y1="268" x2="388" y2="268" stroke="#e7b75f" stroke-width="3.5" marker-end="url(#arb)"/>
+  <text x="301" y="258" font-size="11.5" fill="#e7b75f" text-anchor="middle">PCIe ×16</text>
+  <rect x="388" y="226" width="170" height="84" rx="10" fill="#101725" stroke="#243044"/>
+  <text x="473" y="262" font-size="13" fill="#eef3fb" text-anchor="middle">DDR5 128 GB</text>
+  <text x="473" y="282" font-size="11.5" fill="#8ea0b8" text-anchor="middle">all the experts</text>
+  <text x="582" y="242" font-size="13" fill="#eef3fb">byte-bound prefill</text>
+  <text x="582" y="262" font-size="12" fill="#8ea0b8">flat prefill-vs-length curve</text>
+  <text x="582" y="282" font-size="12" font-style="italic" fill="#f85149">“you are a network card”</text>
+
+  <text x="64" y="342" font-size="12.5" letter-spacing="1.5" fill="#3fb950">RESIDENT — PACK FITS, EVERYTHING PINNED</text>
+  <rect x="64" y="354" width="494" height="84" rx="10" fill="#101725" stroke="#3fb950" stroke-opacity="0.6"/>
+  <text x="311" y="390" font-size="13.5" fill="#eef3fb" text-anchor="middle">GPU 24 GB — trunk · PLE shard · KV resident</text>
+  <text x="311" y="410" font-size="11.5" fill="#3fb950" text-anchor="middle">block reads 92–94% hit VRAM — no PCIe trips</text>
+  <text x="582" y="370" font-size="13" fill="#eef3fb">compute-bound prefill</text>
+  <text x="582" y="390" font-size="12" fill="#8ea0b8">scales with ACTIVE params:</text>
+  <text x="582" y="410" font-size="12.5" fill="#2ee6d6">3B/token &lt; a dense 27B/token</text>
+  <text x="64" y="456" font-size="11.5" fill="#5f7086">Speed = what is resident → the regime decides the arithmetic. Same law as the previous campaign.</text>
+
+  <!-- ============ PANEL B: mistral nano both engines ============ -->
+  <rect x="820" y="150" width="740" height="320" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="844" y="184" font-size="16" font-weight="700" letter-spacing="2" fill="#eef3fb">MISTRAL 5 NANO PREVIEW · 95B/7B ACTIVE · BOTH ENGINES, COLD</text>
+
+  <text x="844" y="224" font-size="13" fill="#8ea0b8">chonk.cpp · UD-Q3_K_XL</text>
+  <rect x="1090" y="206" width="173" height="26" fill="#58677f"/><text x="1271" y="224" font-size="13" fill="#8ea0b8">1472</text><text x="1444" y="224" font-size="12" fill="#f85149">−35%</text>
+  <text x="844" y="270" font-size="13" fill="#8ea0b8">chonk.cpp · Q8_0-MXFP4</text>
+  <rect x="1090" y="252" width="264" height="26" fill="#667590"/><text x="1362" y="270" font-size="13" fill="#8ea0b8">2237</text>
+  <text x="844" y="316" font-size="13" fill="#8ea0b8">chonk.cpp · Q6_K-MXFP4 ★</text>
+  <rect x="1090" y="298" width="267" height="26" fill="#2ee6d6"/><text x="1365" y="316" font-size="13" font-weight="700" fill="#2ee6d6">2262 ★</text>
+  <text x="844" y="362" font-size="13" fill="#eef3fb">Strata · Ultra + DMTP5</text>
+  <rect x="1090" y="344" width="301" height="26" fill="url(#gw)"/><text x="1399" y="362" font-size="13" font-weight="700" fill="#3fb950">2550</text>
+  <line x1="1391" y1="200" x2="1391" y2="378" stroke="#3fb950" stroke-width="1.5" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+  <text x="1391" y="396" font-size="11" fill="#3fb950" text-anchor="middle">ceiling 2550</text>
+  <text x="844" y="424" font-size="11.5" fill="#8ea0b8">decode: chonk 78 → 165 (in-model MTP) · Strata 52.9 → 128.8 (DMTP5) — one physics, Part 2 Act II</text>
+  <text x="844" y="444" font-size="11.5" fill="#5f7086">Strata pack VRAM 23 908 / 24 576 MiB · RSS 45.3 GB · tune auto thorough, 13 runs → already_fastest</text>
+
+  <!-- ============ PANEL C: the reversal ============ -->
+  <rect x="40" y="490" width="740" height="320" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="64" y="524" font-size="16" font-weight="700" letter-spacing="2" fill="#eef3fb">THE REVERSAL — SAME BOX, SAME 7-TASK BATTERY</text>
+  <text x="300" y="540" font-size="10.5" fill="#5f7086">0</text>
+  <text x="520" y="540" font-size="10.5" fill="#5f7086" text-anchor="middle">4000</text>
+  <text x="740" y="540" font-size="10.5" fill="#5f7086" text-anchor="end">8000 t/s</text>
+
+  <text x="64" y="566" font-size="13" fill="#8ea0b8">dense daily · 27B active</text>
+  <rect x="440" y="546" width="57" height="28" fill="#667590" opacity="0.55"/><text x="505" y="566" font-size="13" fill="#8ea0b8">2548–3586 · decode ~111</text>
+  <text x="64" y="618" font-size="13" fill="#8ea0b8">streaming 95B ceiling</text>
+  <rect x="300" y="598" width="140" height="28" fill="#3f4b5e"/><text x="448" y="618" font-size="13" fill="#8ea0b8">2550 · best of two engines · ~107 w/ MTP</text>
+  <text x="64" y="670" font-size="13" fill="#eef3fb">Qwen4 resident · BASELINE</text>
+  <rect x="300" y="650" width="369" height="28" fill="url(#gw)"/><text x="663" y="670" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="end">6708</text><text x="677" y="670" font-size="13" fill="#3fb950">· 215 t/s decode</text>
+  <text x="64" y="722" font-size="13" fill="#eef3fb">…TUNED (Part 2, one knob)</text>
+  <rect x="300" y="702" width="412" height="28" fill="#3fb950"/><text x="706" y="722" font-size="14" font-weight="700" fill="#0b1018" text-anchor="end">7487</text><text x="718" y="722" font-size="13" fill="#2ee6d6">+11.6%</text>
+
+  <rect x="64" y="744" width="680" height="48" rx="10" fill="none" stroke="#e7b75f" stroke-opacity="0.7"/>
+  <text x="84" y="764" font-size="12.5" fill="#e7b75f">⚠ AUDIT #2 (Act III): depth probes ran 10% shallow — CPT 2.55 → 2.82 at scale. Every depth</text>
+  <text x="84" y="782" font-size="12.5" fill="#e7b75f">number re-shot on the corrected generator. The instrument lies; the audit catches it.</text>
+
+  <!-- ============ PANEL D: depth holds ============ -->
+  <rect x="820" y="490" width="740" height="320" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="844" y="524" font-size="16" font-weight="700" letter-spacing="2" fill="#eef3fb">PREFILL HOLDS — 90% OF A 256K WINDOW (BASELINE, CORRECTED)</text>
+  <line x1="900" y1="552" x2="1540" y2="552" stroke="#243044" stroke-dasharray="4 4"/>
+  <text x="892" y="556" font-size="11" fill="#5f7086" text-anchor="end">7000</text>
+  <line x1="900" y1="673" x2="1540" y2="673" stroke="#58677f" stroke-width="1.5" stroke-dasharray="5 4"/>
+  <text x="1540" y="667" font-size="11.5" fill="#8ea0b8" text-anchor="end">streaming ceiling 2550</text>
+  <rect x="935" y="577" width="90" height="165" fill="url(#tw)"/><text x="980" y="570" font-size="14" fill="#eef3fb" text-anchor="middle">6088</text>
+  <rect x="1105" y="591" width="90" height="151" fill="url(#tw)"/><text x="1150" y="584" font-size="14" fill="#eef3fb" text-anchor="middle">5567</text>
+  <rect x="1275" y="605" width="90" height="137" fill="url(#tw)"/><text x="1320" y="598" font-size="14" fill="#eef3fb" text-anchor="middle">5055</text>
+  <line x1="900" y1="742" x2="1540" y2="742" stroke="#243044"/>
+  <text x="980" y="764" font-size="12" fill="#8ea0b8" text-anchor="middle">30% · 78 589 tok</text>
+  <text x="1150" y="764" font-size="12" fill="#8ea0b8" text-anchor="middle">60% · 157 040</text>
+  <text x="1320" y="764" font-size="12" fill="#8ea0b8" text-anchor="middle">90% · 235 929 ✓</text>
+  <text x="1450" y="596" font-size="13" fill="#3fb950" text-anchor="middle">every point ≥ 2×</text>
+  <text x="1450" y="614" font-size="13" fill="#3fb950" text-anchor="middle">the streaming wall</text>
+  <text x="900" y="788" font-size="11.5" fill="#8ea0b8">ttft 12.9 s · 28.4 s · 46.8 s — decode stays 148–173 across the whole range</text>
+
+  <!-- ============ conclusion cards ============ -->
+  <rect x="40" y="830" width="494" height="130" rx="14" fill="#161f2e" stroke="#3fb950" stroke-opacity="0.55"/>
+  <text x="64" y="862" font-size="16" font-weight="700" fill="#3fb950" letter-spacing="1.5">THE LAW, BOUNDARY INCLUDED</text>
+  <text x="64" y="888" font-size="14" fill="#eef3fb">Speed = what is resident → the regime picks</text>
+  <text x="64" y="908" font-size="14" fill="#eef3fb">the arithmetic. My rule was true — for the</text>
+  <text x="64" y="930" font-size="14" fill="#3fb950">streaming species only. Law survived; sentence didn't.</text>
+
+  <rect x="554" y="830" width="494" height="130" rx="14" fill="#161f2e" stroke="#2ee6d6" stroke-opacity="0.55"/>
+  <text x="578" y="862" font-size="16" font-weight="700" fill="#2ee6d6" letter-spacing="1.5">THE WALL: 2550 t/s</text>
+  <text x="578" y="888" font-size="14" fill="#eef3fb">Two engines, four packs, one card — the 95B's</text>
+  <text x="578" y="908" font-size="14" fill="#eef3fb">best cold prefill ever: 2550. Qwen4 runs 2.4–2.9×</text>
+  <text x="578" y="930" font-size="14" fill="#2ee6d6">above the best case — not above a bad config.</text>
+
+  <rect x="1068" y="830" width="492" height="130" rx="14" fill="#161f2e" stroke="#9d8bff" stroke-opacity="0.55"/>
+  <text x="1092" y="862" font-size="16" font-weight="700" fill="#9d8bff" letter-spacing="1.5">→ PART 2: THE MECHANISM</text>
+  <text x="1092" y="888" font-size="14" fill="#eef3fb">One knob, +19%, class exact — 21/21 bytes.</text>
+  <text x="1092" y="908" font-size="14" fill="#eef3fb">Decode is a range: 145–330, acceptance says which.</text>
+  <text x="1092" y="930" font-size="14" fill="#9d8bff">And the setup I keep: architect + local builder.</text>
+
+  <text x="40" y="986" font-size="11.5" fill="#5f7086">Method, per-run logs and caveats: PART-1 / PART-2 md + RESULTS.md · github.com/sinoptiks/sinoptiks/tree/main/benchmark/qwen435b-3090 · measured Dec 2026 on one RTX 3090</text>
+</svg>
