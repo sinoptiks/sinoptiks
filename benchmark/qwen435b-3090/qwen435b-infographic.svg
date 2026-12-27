@@ -17,7 +17,7 @@
 
   <text x="40" y="30" font-size="13" letter-spacing="3" fill="#2ee6d6">PART 2 OF 2 · THE MECHANISM</text>
   <text x="40" y="62" font-size="34" font-weight="700" fill="#eef3fb">One knob, one decode range, and the setup I kept</text>
-  <text x="40" y="90" font-size="20" fill="#8ea0b8">Qwen4-35B-A3B · 256K · RTX 3090 · temp 0 · median-3 · +19% prefill, one knob · battery 21/21 bytes identical (matched params) · 26K: same conclusions</text>
+  <text x="40" y="90" font-size="19" fill="#8ea0b8">Qwen4-35B-A3B · 256K · RTX 3090 · +19% prefill, one knob · battery 21/21 bytes identical (matched params) · 26K pilot: same conclusions, different bytes</text>
   <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · temp 0 · median-3</text>
   <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94</text>
 

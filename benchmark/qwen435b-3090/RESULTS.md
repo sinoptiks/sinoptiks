@@ -82,7 +82,7 @@ the tuner's exclusive pp_long (7248 tok/s) is the clean reference for long-promp
 Params: `battery.json`, temp 0, seed 42, reps 3, max_tokens 2048, no explicit effort (profile default).
 Files: baseline `qwen435b_battery_articleparams_20261227_114905.json` · tuned `qwen435b_battery_postcal.json`.
 
-**SCORE 6/7 tasks (18/21 reps) — identical to baseline. Median decode 218.1 → 215.4 t/s (−1.2%, noise).**
+**SCORE 6/7 tasks (18/21 reps) — identical to baseline. Median decode 218.1 → 215.1 t/s (−1.4%, noise; medians of the 21-rep files).**
 
 | task | median decode (base → tuned) | result |
 |---|---|---|
@@ -94,8 +94,15 @@ Files: baseline `qwen435b_battery_articleparams_20261227_114905.json` · tuned `
 | plan_order_first | 218.1 → 215.4 | PASS |
 | long_chain_state | 195.7 → 199.4 | PASS |
 
-**Output identity: all 21 tuned reps are byte-identical to the baseline reps (0 differences).** This is the
+**Output identity: all 21 tuned reps are byte-identical to the baseline reps (0 differences) — measured on the *matched* pair
+`battery-articleparams.json` ↔ `battery-tuned.json` (both effort-null, temp 0, seed 42).** This is the
 empirical proof the "exact" preset is real — prefill chunking changed the scheduling, not a single token.
+A second external audit caught that the first uploaded baseline (`battery-xhigh-exploration.json`, 11:48) is **not** the A/B
+baseline — it is the day's first exploration run with `effort: xhigh` request shaping (hence bare-JSON vs fenced-JSON output
+differences, 6/21 matches); comparing it against the tuned run is comparing different requests. The pair above is the A/B.
+Determinism controls from these same files: every task's 3 reps are text- *and* reasoning-stable (7/7 in both files), and the
+two independent phase-A service restarts of the 26K test produced reasoning identical over the full 1392 characters the
+512-cap run emitted — greedy decode here is deterministic across restarts.
 
 `emit_tool_call` "failure" is the **same grader quirk as every previous model** (dense daily 6/7, NemoChonk 6/7):
 the check demands the literal string `edit_file`, the model emits a correct bare JSON tool call
@@ -154,11 +161,14 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
 
 - **Post-calibration**, but the gain is one knob: prefill chunking. Decode, KV layout, expert cache and the
   CPU-control thread were all tested and stayed within noise — nothing else moved.
-- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21),
+- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21 finals + reasoning, matched request params — see the battery section),
   because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
   shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
   **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.
-  Artifact: `raw/identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs; prompts reproducible from fixed seed 20261227).
+  Artifact: `raw/identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs, the test script; prompts reproducible
+  from fixed seed 20261227). Form: 3 prompts × 1 run per config, payload pinned identical across phases — a *pilot*; the
+  A-vs-A control it lacks is covered indirectly by the determinism evidence above (cross-restart 1392/1392) and the published
+  script runs ×2 per prompt for a direct control.
 - **No PPL.** The server exposes no `prompt_logprobs`; perplexity stays unmeasured, same as the last article.
 - **Bench contention.** The tuned standard bench ran with the live OMP session on the same engine, so its numbers
   are a conservative floor; the tuner's exclusive long-prompt prefill (7248 tok/s) is the clean upper reference.
