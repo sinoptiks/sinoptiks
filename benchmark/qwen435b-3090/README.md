@@ -49,6 +49,19 @@ And once residency holds, the arithmetic flips:
 
 Same battery, same grader, same box. The 3B-active MoE beats the dense daily by ~2× on *both* axes — including the re-prefill axis where my published paragraph said it would lose.
 
+### The streaming kind, in data: Mistral's Nano ran on both engines
+
+The 95B in that table is **NemoChonk-Nano-95B-A7B** — Mistral's *Mistral 5 Nano* preview (95B total / ~7B active, Gated-DeltaNet hybrid). I ran it twice on this card: through chonk.cpp (the previous article's campaign) and through Strata. Same box, cold, temp 0, median-of-3 throughout:
+
+| engine / build | pack | cold prefill t/s | decode t/s | notes |
+|---|---|---:|---:|---|
+| **chonk.cpp** Q6_K-MXFP4 ★ | 52.2 GB GGUF | 2262 / 2190 / 2158 (30/60/90% of 128K) | 78 base → **~165** in-model MTP | speed tracked MoE-cache residency (10.4 GB), not file size |
+| **chonk.cpp** UD-Q3_K_XL | 49.9 GB GGUF | 1472 (−35%) | ~80 | smaller file, slower model — the format loss |
+| **Strata** Ultra pack (KV q8 + DMTP5 draft) | 49 GB `.strata` | **2550** (pp_cold 2737, pp4k 2797) | **128.8** median (127.6–136.4 across 5 runs) | VRAM peak 23 908 / 24 576 MiB — pinned to the teeth; RSS 45.3 GB |
+| Strata, earlier 128K profile | 47 GB `.strata` | — | 52.9 | external club-3090 receipt #2325 — pre-DMTP5 era |
+
+Two things this table settles for the comparison that follows. First, the streaming ceiling is the same whichever engine serves it: the best cold prefill I ever pulled out of the 95B was **2550**, and even that only on the pinned Strata pack — Qwen4's resident prefill band **6082–7487** is 2.4–2.9× above the *best case* of the streaming kind, not above some unlucky configuration of it. Second, the decode numbers across engines are the same physics as Act IV: 52.9 → 128.8 on Strata is the in-model DMTP5 draft doing what Qwen4's MTP heads do, and Strata's own tuner confirmed the setup was already optimal (`tune auto --mode thorough`, 13 runs: *already_fastest*, candidates −0.0…−0.8% — preset kept).
+
 **The law survived; my sentence didn't.** Residency decides the regime. The regime decides the arithmetic. A rule published without its boundary condition is a guess with citations.
 
 ## Act II — the tuner, one knob, and the proof I actually cared about
@@ -167,6 +180,8 @@ And this is where the article's headline number earns its keep: the Builder's bo
 
 - Engine (server, tuner, presets): https://github.com/Niko1221/Strata
 - Base model: https://huggingface.co/Qwen/Qwen4-35B-A3B
+- The streaming kind: NemoChonk-Nano-95B-A7B (Mistral 5 Nano preview) — https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview · chonk.cpp quants https://huggingface.co/V3sr/NemoChonk-Nano-95B-A7B-chonk-GGUF · engine https://github.com/V3sr/chonk.cpp
+- Strata NemoChonk run (26.12.2026): calibration dir `nemochonk-full-calibration-20261226-214449` (tune-auto JSON, preset `145739f7…`, recheck `keep`)
 - Quant pack as run: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (`UD-IQ4_XS/` trunk + `UD-Q4_K_XL/` PLE shard; file sha256s in the results doc)
 - Cloud architect in the two-role scheme: DeepSeek-V4.1-Flash-1214 — https://api-docs.deepseek.com/news/news261214
 - arXiv — in-model MTP / speculative class: 2509.18362, 2401.15077; the external-draft caveat on VRAM-starved MoE: 2506.20675; residency-as-speed (the law this article bounds): 2401.14361, 2509.07379
@@ -175,5 +190,3 @@ And this is where the article's headline number earns its keep: the Builder's bo
 - Previous article (the rule under revision): "Smaller file, slower model: a 95B MoE on a single RTX 3090"
 
 *All speed numbers are my own measurements on this 3090 (temp 0, median-3, unique-nonce cold prompts; no drop_caches — see caveats). Calibration, bench, battery JSONs, depth CSVs and the exact preset: `~/Documents/muse-bench/`.*
-
-**Appendix:** full per-run numbers, calibration log and battery JSONs: [`RESULTS.md`](RESULTS.md) · infographic source: [`qwen435b-infographic.svg`](qwen435b-infographic.svg)
