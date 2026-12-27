@@ -161,7 +161,7 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
 
 - **Post-calibration**, but the gain is one knob: prefill chunking. Decode, KV layout, expert cache and the
   CPU-control thread were all tested and stayed within noise — nothing else moved.
-- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21),
+- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21 finals + reasoning, matched request params — see the battery section),
   because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
   shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
   **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.

@@ -103,7 +103,7 @@ After recalibrating CPT to 2.82 the probes land within **0.2%** of target (max e
 - **The law survives its own test.** "Speed = what is resident" predicted both campaigns; what failed was my sentence stating it without its regime. Boundary included: **residency decides the regime; the regime decides the arithmetic.**
 - **The instrument audit is now two-for-two.** Chars-per-token calibrated on short prompts lied silently at scale; the depth table in this part only exists in its re-shot form.
 
-**→ [Part 2 — one knob, a byte-identical proof, and the setup I kept](PART-2-tuner-scheme.md)**: the auto-tuner's single knob (+19%, and why "answers unchanged" is *verified* here, not claimed), why decode on this model is a range (145–330) and the range is the mechanism, and the two-role setup — cloud architect + local builder — that turns all of these numbers into a reason to keep Qwen4 in production.
+**→ [Part 2 — one knob, a byte-identical proof, and the setup I kept](PART-2-tuner-scheme.md)**: the auto-tuner's single knob (+19%, and why "answers unchanged" is *verified* at battery length — matched request params — and where a dedicated 26K test drew the boundary of that claim), why decode on this model is a range (145–330) and the range is the mechanism, and the two-role setup — cloud architect + local builder — that turns all of these numbers into a reason to keep Qwen4 in production.
 
 ## Caveats, in full
 
