@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" font-family="Cantarell, 'DejaVu Sans', sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#101725"/>
+      <stop offset="1" stop-color="#0b1018"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3fb950"/>
+      <stop offset="1" stop-color="#2ee6d6"/>
+    </linearGradient>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#8ea0b8"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg)"/>
+  <rect width="1600" height="6" fill="url(#win)"/>
+
+  <text x="40" y="56" font-size="34" font-weight="700" fill="#eef3fb">A 35B MoE doubled my dense model — and exposed the hidden premise in my rule</text>
+  <text x="40" y="86" font-size="21" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · +19% prefill from one tuner knob — answers byte-identical</text>
+  <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · cold unique-nonce prompts · temp 0 · median of 3</text>
+  <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94 · every number re-runnable from scripts + JSON</text>
+
+  <!-- ============ PANEL A: tuner ============ -->
+  <rect x="40" y="106" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="64" y="138" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">ONE KNOB: --prefill auto:32768</text>
+  <text x="64" y="162" font-size="15" fill="#5f7086">strata tune auto --mode thorough · speed delta vs my hand-tuned baseline</text>
+
+  <rect x="300" y="196" width="370" height="26" rx="4" fill="url(#win)"/>
+  <text x="64" y="214" font-size="15" font-weight="700" fill="#3fb950">prompt chunks ★</text>
+  <text x="680" y="214" font-size="16" font-weight="700" fill="#3fb950">+18.5%</text>
+  <text x="64" y="236" font-size="12.5" fill="#5f7086">3/3 rounds — the only candidate that cleared the bar</text>
+
+  <text x="64" y="276" font-size="15" fill="#8ea0b8">KV-resident 65536</text>
+  <rect x="300" y="260" width="8" height="22" fill="#30475e"/><text x="316" y="276" font-size="13" fill="#5f7086">−0.0%</text>
+  <text x="64" y="312" font-size="15" fill="#8ea0b8">control thread on last core</text>
+  <rect x="300" y="296" width="8" height="22" fill="#30475e"/><text x="316" y="312" font-size="13" fill="#5f7086">−0.1%</text>
+  <text x="64" y="348" font-size="15" fill="#8ea0b8">lazy alloc / fewer CPU threads</text>
+  <rect x="300" y="332" width="8" height="22" fill="#30475e"/><text x="316" y="348" font-size="13" fill="#5f7086">−0.0%</text>
+  <rect x="300" y="368" width="220" height="22" fill="none" stroke="#f85149" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <text x="64" y="384" font-size="15" fill="#f85149">answer-changing knobs</text>
+  <text x="312" y="384" font-size="13" fill="#f85149">never tried — by design</text>
+
+  <text x="64" y="418" font-size="13.5" fill="#5f7086">29 runs · 16 min · noise 1.3% · keep ≥ +3.0% · preset 89cc1e2b · class <tspan font-weight="700" fill="#2ee6d6">EXACT</tspan> — 21/21 bytes identical</text>
+
+  <!-- ============ PANEL B: depth ============ -->
+  <rect x="820" y="106" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="844" y="138" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">PREFILL HOLDS TO 90% OF 256K</text>
+  <text x="844" y="162" font-size="15" fill="#5f7086">cold depth probes · baseline vs tuned · decode (dashed) stays flat</text>
+  <rect x="844" y="176" width="12" height="12" fill="#58677f"/><text x="862" y="187" font-size="13" fill="#5f7086">baseline</text>
+  <rect x="936" y="176" width="12" height="12" fill="#3fb950"/><text x="954" y="187" font-size="13" fill="#5f7086">tuned auto:32768</text>
+  <line x1="870" y1="182" x2="908" y2="182" stroke="#2ee6d6" stroke-width="2.5" stroke-dasharray="5 4"/><text x="914" y="187" font-size="13" fill="#5f7086">decode</text>
+
+  <line x1="860" y1="390" x2="1530" y2="390" stroke="#243044"/>
+  <line x1="860" y1="140" x2="1530" y2="140" stroke="#243044" stroke-dasharray="4 4"/>
+  <text x="852" y="144" font-size="13" fill="#5f7086" text-anchor="end">8000</text>
+
+  <rect x="890" y="200" width="52" height="190" fill="#58677f"/><text x="916" y="192" font-size="14" fill="#8ea0b8" text-anchor="middle">6088</text>
+  <rect x="948" y="161" width="52" height="229" fill="#3fb950"/><text x="974" y="153" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">7342</text>
+  <text x="945" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+20.6%</text>
+  <text x="945" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">30% · 78.6K tok</text>
+
+  <rect x="1090" y="216" width="52" height="174" fill="#58677f"/><text x="1116" y="208" font-size="14" fill="#8ea0b8" text-anchor="middle">5567</text>
+  <rect x="1148" y="182" width="52" height="208" fill="#3fb950"/><text x="1174" y="174" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">6644</text>
+  <text x="1145" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+19.3%</text>
+  <text x="1145" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">60% · 157K tok</text>
+
+  <rect x="1290" y="232" width="52" height="158" fill="#58677f"/><text x="1316" y="224" font-size="14" fill="#8ea0b8" text-anchor="middle">5055</text>
+  <rect x="1348" y="200" width="52" height="190" fill="#3fb950"/><text x="1374" y="192" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">6082</text>
+  <text x="1345" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+20.3%</text>
+  <text x="1345" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">90% · 235.9K tok</text>
+
+  <polyline points="974,220 1174,235 1374,245" fill="none" stroke="#2ee6d6" stroke-width="2.5" stroke-dasharray="5 4"/>
+  <circle cx="974" cy="220" r="4.5" fill="#2ee6d6"/><circle cx="1174" cy="235" r="4.5" fill="#2ee6d6"/><circle cx="1374" cy="245" r="4.5" fill="#2ee6d6"/>
+  <text x="1402" y="249" font-size="13" fill="#2ee6d6">170 → 145</text>
+  <text x="860" y="430" font-size="13.5" fill="#5f7086">ttft 12.9→10.9 / 28.4→23.6 / 46.8→38.9 s · decode +0.1% — chunking touches prompt processing only</text>
+
+  <!-- ============ PANEL C: decode range ============ -->
+  <rect x="40" y="456" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="64" y="488" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">THE DECODE RANGE IS THE MECHANISM</text>
+  <text x="64" y="512" font-size="15" fill="#5f7086">same weights, same config — the variable is MTP draft acceptance</text>
+
+  <line x1="280" y1="528" x2="280" y2="726" stroke="#243044"/>
+  <text x="64" y="563" font-size="15" fill="#9d8bff">cold probes</text>
+  <rect x="280" y="544" width="187" height="26" rx="4" fill="#9d8bff"/><text x="477" y="562" font-size="14" fill="#eef3fb">145–170 · diverse corpus, 30–90% depth</text>
+  <text x="64" y="613" font-size="15" fill="#3fb950">agentic battery</text>
+  <rect x="280" y="594" width="237" height="26" rx="4" fill="#3fb950"/><text x="527" y="612" font-size="14" fill="#eef3fb">215.4 median · t=0, seed 42</text>
+  <text x="64" y="663" font-size="15" fill="#e7b75f">live · accept 53%</text>
+  <rect x="280" y="644" width="223" height="26" rx="4" fill="#e7b75f"/><text x="513" y="662" font-size="14" fill="#eef3fb">202.7 t/s</text>
+  <text x="64" y="713" font-size="15" fill="#2ee6d6">live · accept 72%</text>
+  <rect x="280" y="694" width="363" height="26" rx="4" fill="url(#win)"/><text x="653" y="712" font-size="14" font-weight="700" fill="#2ee6d6">329.8 ← refuse this as "the" number</text>
+
+  <text x="64" y="750" font-size="13.5" fill="#5f7086">In-model MTP drafts (same experts, arXiv:2509.18362) — external drafts can LOSE here: 2506.20675.</text>
+  <text x="64" y="772" font-size="13.5" fill="#e7b75f">A single "X tok/s" headline without acceptance context is cherry-picking. Report distributions.</text>
+
+  <!-- ============ PANEL D: the scheme ============ -->
+  <rect x="820" y="456" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
+  <text x="844" y="488" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">THE SETUP I KEPT — TWO ROLES, ONE BOX</text>
+  <text x="844" y="510" font-size="15" fill="#5f7086">roles enforced by tooling flags, not prompt etiquette (collab v2)</text>
+
+  <rect x="850" y="524" width="420" height="112" rx="12" fill="#1b2233" stroke="#9d8bff" stroke-width="1.5"/>
+  <text x="866" y="552" font-size="16" font-weight="700" fill="#9d8bff">☁ ARCHITECT · DeepSeek-V4.1-Flash-1214</text>
+  <text x="866" y="576" font-size="13.5" fill="#eef3fb">tools = read · glob · grep · lsp · task ONLY</text>
+  <text x="866" y="596" font-size="13.5" fill="#eef3fb">no bash / no write / no edit — changes as [PLAN]</text>
+  <text x="866" y="620" font-size="12.5" fill="#5f7086">sees only the ≤5K digest · caps $0.20 / $1.00 · 1–2% of work</text>
+
+  <line x1="940" y1="640" x2="940" y2="664" stroke="#8ea0b8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="952" y="657" font-size="12.5" fill="#8ea0b8">[PLAN]</text>
+  <line x1="1180" y1="664" x2="1180" y2="640" stroke="#8ea0b8" stroke-width="2" marker-end="url(#arr)"/>
+  <text x="1192" y="657" font-size="12.5" fill="#8ea0b8">digest ≤5K</text>
+
+  <rect x="850" y="664" width="420" height="112" rx="12" fill="#1b2233" stroke="#3fb950" stroke-width="1.5"/>
+  <text x="866" y="692" font-size="16" font-weight="700" fill="#3fb950">⚙ BUILDER · Qwen4-35B-A3B UD-IQ4_XS (Strata)</text>
+  <text x="866" y="716" font-size="13.5" fill="#eef3fb">full access — edit · bash · tests · kubectl · git</text>
+  <text x="866" y="736" font-size="13.5" fill="#eef3fb">6082–7487 t/s prefill · 145–330 decode · $0</text>
+  <text x="866" y="760" font-size="12.5" fill="#5f7086">delegation verified live: subagent confirmed it ran on strata</text>
+
+  <text x="1300" y="562" font-size="40" font-weight="700" fill="#3fb950">−80–90%</text>
+  <text x="1300" y="586" font-size="14" fill="#8ea0b8">cloud tokens per finished task</text>
+  <text x="1300" y="606" font-size="14" fill="#8ea0b8">vs solo-cloud, same job</text>
+  <line x1="1300" y1="622" x2="1544" y2="622" stroke="#243044"/>
+  <text x="1300" y="646" font-size="12.5" fill="#eef3fb">✓ no-FS: injections can't act</text>
+  <text x="1312" y="664" font-size="11.5" fill="#5f7086">arXiv:2302.12173 · 2309.15817</text>
+  <text x="1300" y="686" font-size="12.5" fill="#eef3fb">✓ plan-vs-reality kills confabulation</text>
+  <text x="1312" y="704" font-size="11.5" fill="#5f7086">2309.11495 · 2305.14325 · 2406.04692</text>
+  <text x="1300" y="726" font-size="12.5" fill="#eef3fb">✓ DeepSeek ≠ Qwen: errors decorrelate</text>
+  <text x="1312" y="744" font-size="11.5" fill="#5f7086">ICML'25 correlated errors · 2606.27288</text>
+  <text x="1300" y="770" font-size="12.5" fill="#e7b75f">✓ internet died — Builder kept working</text>
+
+  <!-- ============ conclusion cards ============ -->
+  <rect x="40" y="806" width="494" height="130" rx="14" fill="#161f2e" stroke="#3fb950" stroke-opacity="0.55"/>
+  <text x="64" y="838" font-size="16" font-weight="700" fill="#3fb950" letter-spacing="1.5">RESIDENCY DECIDES THE REGIME</text>
+  <text x="64" y="866" font-size="14" fill="#eef3fb">Streaming 95B = PCIe-bound prefill (1.5–2.3K). Resident 35B/3B</text>
+  <text x="64" y="888" font-size="14" fill="#eef3fb">= compute-bound (6.1–7.5K): the regime picks the arithmetic.</text>
+  <text x="64" y="912" font-size="14" fill="#3fb950">my rule survived; my sentence didn't.</text>
+
+  <rect x="554" y="806" width="494" height="130" rx="14" fill="#161f2e" stroke="#2ee6d6" stroke-opacity="0.55"/>
+  <text x="578" y="838" font-size="16" font-weight="700" fill="#2ee6d6" letter-spacing="1.5">SOLO ≠ SCHEME</text>
+  <text x="578" y="866" font-size="14" fill="#eef3fb">Solo agent, one model → dense Qwen3.8 IQ4_XS (2548–3586 / ~111).</text>
+  <text x="578" y="888" font-size="14" fill="#eef3fb">Architect+Builder → DSv4.1-1214 plans + Qwen4 builds</text>
+  <text x="578" y="912" font-size="14" fill="#2ee6d6">(6082–7487 / 215) · security, latency, second opinion included.</text>
+
+  <rect x="1068" y="806" width="494" height="130" rx="14" fill="#161f2e" stroke="#e7b75f" stroke-opacity="0.55"/>
+  <text x="1092" y="838" font-size="16" font-weight="700" fill="#e7b75f" letter-spacing="1.5">THE INSTRUMENT LIED — AUDIT IT</text>
+  <text x="1092" y="866" font-size="14" fill="#eef3fb">CPT 2.55 (short probe) vs 2.82 (at scale): every depth was 10%</text>
+  <text x="1092" y="888" font-size="14" fill="#eef3fb">shallow until recalibrated (→ ±0.3%). Second time this series;</text>
+  <text x="1092" y="912" font-size="14" fill="#e7b75f">calibrate constants where you measure — twice.</text>
+
+  <text x="40" y="972" font-size="14" fill="#5f7086">Artifacts: ~/Documents/muse-bench/{qwen435b_RESULTS.md, qwen435b-calibration-20261227/, qwen435b_battery_postcal.json, qwen435b_depth_tuned_20261227.csv} · No PPL — the server exposes no token logprobs, and I refuse to fake it.</text>
+</svg>
