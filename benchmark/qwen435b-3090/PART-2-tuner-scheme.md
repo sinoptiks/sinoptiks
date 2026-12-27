@@ -122,4 +122,4 @@ And this is where Part 1's headline number earns its keep in production: the Bui
 - DeepSeek platform privacy policy (API data may be used for training absent a separate agreement): https://cdn.deepseek.com/policies/zh-CN/deepseek-open-platform-privacy-policy.html
 - Part 1: [Two species of MoE on one RTX 3090](PART-1-two-species.md) · Previous article: "Smaller file, slower model: a 95B MoE on a single RTX 3090"
 
-*All speed numbers are my own measurements on this 3090 (temp 0, median-3, unique-nonce cold prompts; no drop_caches — see caveats). Calibration, bench, battery JSONs, depth CSVs and the exact preset: `RESULTS.md` appendix / `~/Documents/muse-bench/`.*
+*All speed numbers are my own measurements on this 3090 (temp 0, median-3, unique-nonce cold prompts; no drop_caches — see caveats). Calibration, bench, battery JSONs, depth CSVs and the exact preset: `RESULTS.md` appendix in this folder.*

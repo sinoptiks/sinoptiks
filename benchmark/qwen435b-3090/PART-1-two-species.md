@@ -115,4 +115,4 @@ After recalibrating CPT to 2.82 the probes land within 0.1–0.3% of target (the
 - arXiv — residency-as-speed (the law this part bounds): 2401.14361, 2509.07379; speculative-decoding class behind the decode rows: 2509.18362
 - Previous article (the rule under revision): "Smaller file, slower model: a 95B MoE on a single RTX 3090"
 
-*All speed numbers are my own measurements on this 3090 (temp 0, median-3, unique-nonce cold prompts; no drop_caches — see caveats). Calibration, bench, battery JSONs and depth CSVs: `RESULTS.md` appendix / `~/Documents/muse-bench/`.*
+*All speed numbers are my own measurements on this 3090 (temp 0, median-3, unique-nonce cold prompts; no drop_caches — see caveats). Calibration, bench, battery JSONs and depth CSVs: `RESULTS.md` appendix in this folder.*

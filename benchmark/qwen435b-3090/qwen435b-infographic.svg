@@ -142,5 +142,5 @@
   <text x="1092" y="888" font-size="14" fill="#eef3fb">shallow until recalibrated (→ ±0.3%). Second time this series;</text>
   <text x="1092" y="912" font-size="14" fill="#e7b75f">calibrate constants where you measure — twice.</text>
 
-  <text x="40" y="972" font-size="14" fill="#5f7086">Artifacts: ~/Documents/muse-bench/{qwen435b_RESULTS.md, qwen435b-calibration-20261227/, qwen435b_battery_postcal.json, qwen435b_depth_tuned_20261227.csv} · No PPL — the server exposes no token logprobs, and I refuse to fake it.</text>
+  <text x="40" y="972" font-size="14" fill="#5f7086">No PPL — the server exposes no token logprobs, and I refuse to fake it.</text>
 </svg>
