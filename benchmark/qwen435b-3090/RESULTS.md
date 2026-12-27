@@ -34,7 +34,7 @@ baseline:  --spec 2 --max-context 262144 --kv int8 --kv-resident 32768
            --conversation-cache-mib 8192 --expert-cache auto --vram-reserve-mib 512
            --prefill 4096 --ple-io direct --ple-gguf <UD-Q4_K_XL shard 2>
 tuned:     same, except --prefill auto:32768   (preset 89cc1e2b, applied at every start)
-vision off, drafting off (spec 2 is required by the native IQ pack, not MTP)
+no draft layer, no MTP (`--spec 2` = engine-internal suffix/prompt-lookup drafter; drafts verified; its VRAM stays in the expert cache)
 sampling:  temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, reasoning_effort xhigh
 ```
 
@@ -133,7 +133,7 @@ prompt 85948 tokens = 85802 reused + 146 read in 163 ms (894.4 tok/s), 232 gener
 KV streaming: 92.2% / 93.8% of block reads hit VRAM
 ```
 
-**Decode speed on this model is content-dependent** because of speculative decoding: draft acceptance
+**Decode speed on this model is content-dependent** because of speculative decoding (engine-internal suffix/prompt-lookup drafter — no MTP layer, no external draft model in this profile): draft acceptance
 72% → 329.8 t/s; 53% → 202.7 t/s; random-corpus cold probes → 145–173 t/s. Any single "decode tok/s"
 number without the acceptance context is cherry-picking. Report medians + ranges. The tuned config does not
 change this (decode +0.1% in the tuner's exclusive runs); live post-calibration decode sits in the same ~170–182 t/s band.
@@ -154,8 +154,11 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
 
 - **Post-calibration**, but the gain is one knob: prefill chunking. Decode, KV layout, expert cache and the
   CPU-control thread were all tested and stayed within noise — nothing else moved.
-- **Exact is verified, not just claimed**: all 21 battery reps are byte-identical to baseline, and bench quality
-  is 11/12 both. The "answers unchanged" class holds here.
+- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21),
+  because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
+  shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
+  **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.
+  Artifact: `raw/identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs; prompts reproducible from fixed seed 20261227).
 - **No PPL.** The server exposes no `prompt_logprobs`; perplexity stays unmeasured, same as the last article.
 - **Bench contention.** The tuned standard bench ran with the live OMP session on the same engine, so its numbers
   are a conservative floor; the tuner's exclusive long-prompt prefill (7248 tok/s) is the clean upper reference.
