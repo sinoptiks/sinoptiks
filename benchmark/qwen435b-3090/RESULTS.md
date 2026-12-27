@@ -165,9 +165,9 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
   because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
   shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
   **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.
-  Artifact: `raw/identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs, the test script; prompts reproducible
+  Artifact (retained locally, available on request): `identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs, the test script; prompts reproducible
   from fixed seed 20261227). Form: 3 prompts × 1 run per config, payload pinned identical across phases — a *pilot*; the
-  A-vs-A control it lacks is covered indirectly by the determinism evidence above (cross-restart 1392/1392) and the published
+  A-vs-A control it lacks is covered indirectly by the determinism evidence above (cross-restart 1392/1392) and the retained
   script runs ×2 per prompt for a direct control.
 - **No PPL.** The server exposes no `prompt_logprobs`; perplexity stays unmeasured, same as the last article.
 - **Bench contention.** The tuned standard bench ran with the live OMP session on the same engine, so its numbers
@@ -177,20 +177,4 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
   unique-nonce prompts (`cache_n` ≈ 0), not page-cache drops. Different methodology from the chonk cold campaign —
   do not mix the two in one table without a note.
 - Depth probe occupies the single-slot server ~4.5 min; it stalls the live session while running.
-- All numbers on one box, one card, one day. No universal claims.
-
-## LinkedIn draft (DRAFT — post-calibration numbers; publish only on "го")
-
-> **I replaced my daily driver with a 35B MoE on the same 24 GB card. It got faster on both axes — and then my own benchmark caught me lying about context depth.** Not the model: the instrument. My depth prompts were 10% shallower than labeled, because I calibrated chars-per-token on a short prompt (2.55) and the real tokenizer runs 2.82 at scale. The same trap I documented in the last article — and it got me again.
->
-> → **Prefill: 6082–7487 t/s after calibration** (standard bench 16K; 6082 even at 90% of a 256K window) vs **2548–3586** for the dense daily. One knob did it — `--prefill 4096 → auto:32768` — worth **+19%** on long prompts, **byte-identical answers**. The 3B-active MoE wins on re-prefill too; the "MoE is prefill-bound" rule did not transfer.
->
-> → **Decode: 145–170 t/s cold** across 30–90% depth, **215** median on the 7-task agentic battery, up to **330** on a live conversation. Same weights. The spread is MTP draft acceptance (53% vs 72%), not magic — so I report medians and ranges, never the peak. Calibration left decode flat (+0.1%): chunking only touches prompt processing.
->
-> → **Battery 6/7 — identical to the dense daily and to the 95B MoE from the last article, and all 21 answers byte-identical to pre-calibration.** The one miss is a grader quirk: it wants the literal string `edit_file`, the model emits a correct bare-JSON tool call.
->
-> → **Counter-kick: the tuner found +19% prefill from a single knob, but I still can't measure quality** — no PPL (the server exposes no token logprobs), one box, one card, one day. And my depth probe had to be redone because my own prompt generator undershot by 10%. The instrument lies unless you audit it — twice now it's lied to me, and both times the audit caught it.
->
-> Models & code: github.com/Niko1221/Strata
->
-> #LLM #LocalLLM #MoE #RTX3090 #Inference #OpenWeights #SpeculativeDecoding
+- All numbers on one box, one card, one week (22–27 Dec 2026). No universal claims.
