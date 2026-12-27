@@ -15,10 +15,10 @@
   <rect width="1600" height="1000" fill="url(#bg)"/>
   <rect width="1600" height="6" fill="url(#win)"/>
 
-  <text x="40" y="56" font-size="34" font-weight="700" fill="#eef3fb">A 35B MoE doubled my dense model — and exposed the hidden premise in my rule</text>
-  <text x="40" y="86" font-size="21" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · +19% prefill from one tuner knob — answers byte-identical</text>
-  <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · cold unique-nonce prompts · temp 0 · median of 3</text>
-  <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94 · every number re-runnable from scripts + JSON</text>
+  <text x="40" y="56" font-size="34" font-weight="700" fill="#eef3fb">A 35B MoE doubled my dense model — and exposed my rule's hidden premise</text>
+  <text x="40" y="86" font-size="21" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · cold prompts · temp 0 · median-3 · one tuner knob: +19%, answers byte-identical</text>
+  <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · temp 0 · median-3</text>
+  <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94</text>
 
   <!-- ============ PANEL A: tuner ============ -->
   <rect x="40" y="106" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
@@ -45,33 +45,30 @@
   <!-- ============ PANEL B: depth ============ -->
   <rect x="820" y="106" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
   <text x="844" y="138" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">PREFILL HOLDS TO 90% OF 256K</text>
-  <text x="844" y="162" font-size="15" fill="#5f7086">cold depth probes · baseline vs tuned · decode (dashed) stays flat</text>
-  <rect x="844" y="176" width="12" height="12" fill="#58677f"/><text x="862" y="187" font-size="13" fill="#5f7086">baseline</text>
-  <rect x="936" y="176" width="12" height="12" fill="#3fb950"/><text x="954" y="187" font-size="13" fill="#5f7086">tuned auto:32768</text>
-  <line x1="870" y1="182" x2="908" y2="182" stroke="#2ee6d6" stroke-width="2.5" stroke-dasharray="5 4"/><text x="914" y="187" font-size="13" fill="#5f7086">decode</text>
+  <rect x="1214" y="125" width="12" height="12" fill="#58677f"/><text x="1232" y="136" font-size="13" fill="#5f7086">baseline</text>
+  <rect x="1300" y="125" width="12" height="12" fill="#3fb950"/><text x="1318" y="136" font-size="13" fill="#5f7086">tuned</text>
+  <line x1="1372" y1="131" x2="1410" y2="131" stroke="#2ee6d6" stroke-width="2.5" stroke-dasharray="5 4"/><text x="1416" y="136" font-size="13" fill="#5f7086">decode</text>
 
   <line x1="860" y1="390" x2="1530" y2="390" stroke="#243044"/>
-  <line x1="860" y1="140" x2="1530" y2="140" stroke="#243044" stroke-dasharray="4 4"/>
-  <text x="852" y="144" font-size="13" fill="#5f7086" text-anchor="end">8000</text>
 
   <rect x="890" y="200" width="52" height="190" fill="#58677f"/><text x="916" y="192" font-size="14" fill="#8ea0b8" text-anchor="middle">6088</text>
   <rect x="948" y="161" width="52" height="229" fill="#3fb950"/><text x="974" y="153" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">7342</text>
-  <text x="945" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+20.6%</text>
+  <text x="974" y="183" font-size="13" font-weight="700" fill="#0b1018" text-anchor="middle">+20.6%</text>
   <text x="945" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">30% · 78.6K tok</text>
 
   <rect x="1090" y="216" width="52" height="174" fill="#58677f"/><text x="1116" y="208" font-size="14" fill="#8ea0b8" text-anchor="middle">5567</text>
   <rect x="1148" y="182" width="52" height="208" fill="#3fb950"/><text x="1174" y="174" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">6644</text>
-  <text x="1145" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+19.3%</text>
+  <text x="1174" y="204" font-size="13" font-weight="700" fill="#0b1018" text-anchor="middle">+19.3%</text>
   <text x="1145" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">60% · 157K tok</text>
 
   <rect x="1290" y="232" width="52" height="158" fill="#58677f"/><text x="1316" y="224" font-size="14" fill="#8ea0b8" text-anchor="middle">5055</text>
   <rect x="1348" y="200" width="52" height="190" fill="#3fb950"/><text x="1374" y="192" font-size="14" font-weight="700" fill="#eef3fb" text-anchor="middle">6082</text>
-  <text x="1345" y="135" font-size="14" font-weight="700" fill="#3fb950" text-anchor="middle">+20.3%</text>
+  <text x="1374" y="222" font-size="13" font-weight="700" fill="#0b1018" text-anchor="middle">+20.3%</text>
   <text x="1345" y="410" font-size="14" fill="#8ea0b8" text-anchor="middle">90% · 235.9K tok</text>
 
   <polyline points="974,220 1174,235 1374,245" fill="none" stroke="#2ee6d6" stroke-width="2.5" stroke-dasharray="5 4"/>
   <circle cx="974" cy="220" r="4.5" fill="#2ee6d6"/><circle cx="1174" cy="235" r="4.5" fill="#2ee6d6"/><circle cx="1374" cy="245" r="4.5" fill="#2ee6d6"/>
-  <text x="1402" y="249" font-size="13" fill="#2ee6d6">170 → 145</text>
+  <text x="1416" y="249" font-size="13" fill="#2ee6d6">170 → 145</text>
   <text x="860" y="430" font-size="13.5" fill="#5f7086">ttft 12.9→10.9 / 28.4→23.6 / 46.8→38.9 s · decode +0.1% — chunking touches prompt processing only</text>
 
   <!-- ============ PANEL C: decode range ============ -->
