@@ -12,7 +12,7 @@ Here is my own paragraph, from the previous article, verbatim:
 
 It was true. Every number behind it was measured cold, median of three, on my 3090. What I did not write down is the premise the paragraph was silently about: **it was only ever about a streaming MoE** — one whose experts do not fit and pay a PCIe trip per routed token. In my head the rule had quietly graduated from *"this regime loses"* to *"MoE loses"*.
 
-**Qwen4-35B-A3B** came for it. 35B total, ~3B active, MoE — same card, same harness, same 7-task agentic battery, 256K window. Prefill, *before any tuning*: **6708 tok/s** at the standard 16K bench vs the dense daily's 2548–3586. Decode, battery median: **215 vs ~111**. Both axes. The rule did not transfer — and the reason it did not is the best argument I have found this month for stating a law with its boundary in the sentence.
+**Qwen4-35B-A3B** came for it. 35B total, ~3B active, MoE — same card, same harness, same 7-task agentic battery, 256K window. Prefill, *before any tuning*: **6708 tok/s** at the standard 16K bench vs the dense daily's 2548–3586 (same 22-request protocol, `standard-v1`, run 23 Dec). Decode, battery median: **218.1 vs ~111**. Both axes. The rule did not transfer — and the reason it did not is the best argument I have found this month for stating a law with its boundary in the sentence.
 
 Note what that paragraph no longer needs: the +19% tuning knob from Part 2. The doubling is there at baseline. The tuner made it bigger; it did not make it true.
 
@@ -34,7 +34,15 @@ Run configuration (baseline; Part 2's tuned run differs only in the prefill chun
 
 Last month's law was: **speed = what is resident in VRAM**. It explained four quants of a 95B streaming MoE, where every "smaller file" bet lost because the savings came out of the expert cache.
 
-Qwen4-35B-A3B tests the other side of that law — the regime the law was always implicitly about. An IQ4_XS pack of a 35B model is small enough that **everything is pinned**: the engine's own KV-streaming stats from a live session show `92.2% / 93.8% of block reads hit VRAM`, and the log lines never show the expert-fetch degraded path. No PCIe trips. Different species.
+Qwen4-35B-A3B tests the other side of that law — the regime the law was always implicitly about. And residency here is a **log line, not an arithmetic guess** (this distinction survived the external audit; my first draft inferred residency from pack sizes, which was the wrong reasoning — the pack files total ~31 GB and would indeed not fit). What the service journal prints on every successful start:
+
+```text
+[strata] loading the experts into RAM (about 20 GB) and locking part of them for the GPU.
+[strata] experts loaded: 16.25 GiB at 19.83 GiB/s (4 s so far)
+[strata] filling the GPU's expert cache (10240 experts, 16.25 GiB of VRAM) ...
+```
+
+`10 240 experts, 16.25 GiB` is **full coverage: every expert of the model is resident in VRAM**, with the dense trunk and the int8 KV (the engine's own accounting: `~789 MiB` for the session at 262 144 tokens) fitting under the 24 GB budget. Part of how it fits: this profile loads **no draft layer** — the ~1 GiB it would take stays in the expert cache (Part 2, Act II). The KV-streaming subsystem separately reports `92.2% / 93.8% of block reads hit VRAM` for KV blocks beyond the resident window — that figure is about KV, not experts; my first draft conflated the two. Different species from the 95B, whose cache covered only a slice of its experts and whose tokens paid the bus.
 
 And once residency holds, the arithmetic flips:
 
@@ -45,9 +53,9 @@ And once residency holds, the arithmetic flips:
 |---|---:|---:|---:|
 | Qwen3.8-Flash-Next UD-IQ4_XS 256K (dense daily) | 2548–3586 | ~111 | 6/7 |
 | NemoChonk Q6_K-MXFP4 95B (**streaming** MoE) | ~1500–2300 | ~107 | 6/7 |
-| **Qwen4-35B-A3B UD-IQ4_XS 256K (resident MoE, baseline)** | **6708** (16K bench) | **215.4** | **6/7** |
+| **Qwen4-35B-A3B UD-IQ4_XS 256K (resident MoE, baseline)** | **6708** (16K bench) | **218.1** | **6/7** |
 
-Same battery, same grader, same box. The 3B-active MoE beats the dense daily by **~1.9–2.6× on prefill and ~1.9× on decode** at baseline — including the re-prefill axis where my published paragraph said it would lose.
+Same battery, same grader, same box. Rows 1–2 are from the previous campaign (22–26 Dec; the chonk rows with `drop_caches`), row 3 from 27 Dec — one PC, one card, one week. The 3B-active MoE beats the dense daily by **~1.9–2.6× on prefill and ~2.0× on decode** at baseline — including the re-prefill axis where my published paragraph said it would lose.
 
 **The law survived; my sentence didn't.** Residency decides the regime. The regime decides the arithmetic. A rule published without its boundary condition is a guess with citations.
 
@@ -65,9 +73,9 @@ The 95B in that table is **NemoChonk-Nano-95B-A7B** — Mistral's *Mistral 5 Nan
 
 Two things this table settles for everything that follows.
 
-**First: the streaming ceiling is the same whichever engine serves it.** The best cold prefill I ever pulled out of the 95B was **2550**, and even that only on the fully pinned Strata pack. Qwen4's resident prefill — 6708 at baseline — is **2.4–2.9× above the best case** of the streaming kind, not above some unlucky configuration of it. The wall is the bus, and no engine I have is going to legislate the bus out of existence.
+**First: the streaming ceiling — an observed best, not a measured bus limit.** Across two engines the best cold **long-prompt** prefill I ever pulled out of the 95B was **2550** (Strata's pinned Ultra pack, the tuner's default prompt); the same pack read 4K prompts at **2797**. I quote the long-prompt number because every comparison in this article is long-prompt, and I have never measured the bus itself — so this is an *observed ceiling of two engines and four packs*, not a physical constant. Against that band, Qwen4 at baseline runs **2.4–2.6×** (6708 vs 2797/2550) on the standard bench, and still **1.8–1.98×** at 90% depth (5055 vs 2797/2550) — the direction holds at every depth even though my first draft's "≥ 2× every point" was 2% wrong at exactly that corner.
 
-**Second: the decode numbers across engines are one physics, not three.** 52.9 → 128.8 on Strata is the in-model DMTP5 draft doing what Qwen4's MTP heads and chonk's in-model MTP do; 78 → 165 on chonk.cpp is the same mechanism. Speculation multiplies a resident model; it does not rescue a byte-bound one. (Part 2 shows what that means for reading "decode tok/s" headlines — the range, and why a single number is cherry-picking.)
+**Second: the decode numbers across engines are one class of physics.** 52.9 → 128.8 on Strata is the in-model **DMTP5** draft; 78 → 165 on chonk.cpp is its in-model **MTP**. Speculation multiplies a resident model; it does not rescue a byte-bound one. (Qwen4's own speedup comes from a *different* drafter — Part 2, Act II gets that exactly right after the audit, and shows why any "decode tok/s" headline without acceptance context is cherry-picking.)
 
 The Strata run also closed the obvious audit: `strata tune auto --mode thorough` on the NemoChonk Ultra profile, 13 runs, 9.6 minutes — **already_fastest**, every candidate −0.0…−0.8%, preset kept (`recheck: keep`). There was no knob I was leaving on the table for the streaming kind. Its ceiling is real.
 
@@ -81,17 +89,17 @@ The doubling claim has to survive long contexts, because that is what agents are
 | 60% | 157 286 | 157 040 | 5567 | 154.6 | ~28.4 |
 | 90% | 235 929 | 235 929 | **5055** | 148.1 | ~46.8 |
 
-Every point of the resident band — even 90% deep, where attention finally starts costing real time — is still **~2× the streaming wall** and above the dense daily's ceiling. The MoE does not decay into last month's model as the window fills.
+Every point of the resident band is **1.8–2.4× the observed streaming ceiling** (6088/2550 = 2.39 at 30%, 5055/2550 = **1.98** at 90%) and far above the dense daily's ceiling. The MoE does not decay into last month's model as the window fills.
 
 And here is where the instrument caught me lying, second time in two articles.
 
 My cold-prompt generator sizes prompts by characters, so it needs a chars-per-token constant. I calibrated that constant on a short probe prompt: **2.55**. At scale, this tokenizer runs **2.82**. Result: the *first* set of "30/60/90%" runs had actually hit 27/54/81% — every depth number 10% shallower than its label, ttft understated, prefill flattered at the wrong depth. It looked fine, because shallow probes are, well, faster.
 
-After recalibrating CPT to 2.82 the probes land within 0.1–0.3% of target (the 90% run hits 235 929 tokens — dead-on) — and the baseline had to be fully re-shot. **The table above is the corrected run.** The first article's version of this trap was 4.0 chars/token against a real 2.85, which at least had the decency to fail loudly with a 400. This one was silent and shifted numbers by 10%. The general form, which I wish were printed above every benchmark script: **a constant calibrated on the easy case is wrong precisely in the hard case you are trying to measure.** Short prompts tokenize denser. Calibrate where you measure.
+After recalibrating CPT to 2.82 the probes land within **0.2%** of target (max error 0.16%; the 90% run hits 235 929 tokens — dead-on) — and the baseline had to be fully re-shot. **The table above is the corrected run.** The first article's version of this trap was 4.0 chars/token against a real 2.85, which at least had the decency to fail loudly with a 400. This one was silent and shifted numbers by 10%. The general form, which I wish were printed above every benchmark script: **a constant calibrated on the easy case is wrong precisely in the hard case you are trying to measure.** Short prompts tokenize denser. Calibrate where you measure.
 
 ## Part 1 verdict
 
-- **The two-species picture is the boundary the published rule was missing.** Streaming MoE (experts miss VRAM, pay the bus): my advice stands — on this class, the dense daily is still your agent, and the class's ceiling on this box is **2550 t/s cold prefill**, measured on two engines. Resident MoE (pack pinned): the arithmetic flips to active-parameter compute, and **Qwen4-35B-A3B doubles the dense daily on both axes at baseline** — 6708 vs 2548–3586 prefill, 215 vs ~111 decode, same 6/7 battery.
+- **The two-species picture is the boundary the published rule was missing.** Streaming MoE (experts miss VRAM, pay the bus): my advice stands — on this class, the dense daily is still your agent, and the class's *observed* ceiling on this box is **2550–2797 t/s cold prefill** (best across two engines, four packs; the bus limit itself is not measured). Resident MoE (pack pinned): the arithmetic flips to active-parameter compute, and **Qwen4-35B-A3B doubles the dense daily on both axes at baseline** — 6708 vs 2548–3586 prefill, 218.1 vs ~111 decode, same 6/7 battery.
 - **The law survives its own test.** "Speed = what is resident" predicted both campaigns; what failed was my sentence stating it without its regime. Boundary included: **residency decides the regime; the regime decides the arithmetic.**
 - **The instrument audit is now two-for-two.** Chars-per-token calibrated on short prompts lied silently at scale; the depth table in this part only exists in its re-shot form.
 
@@ -99,7 +107,8 @@ After recalibrating CPT to 2.82 the probes land within 0.1–0.3% of target (the
 
 ## Caveats, in full
 
-- One box, one card, one day. No universal claims; the regime argument is mechanical, the numbers are mine.
+- One box, one card, one week (22–27 Dec 2026). No universal claims; the regime argument is mechanical, the numbers are mine.
+- Residency evidence is the engine's own startup accounting (full expert-cache coverage) plus measured prefill; I did **not** measure per-expert PCIe traffic directly, so "resident" describes the engine's state, as it reports it.
 - No `drop_caches` (weights pinned; coldness = unique-nonce prompts). Different coldness definition from the chonk.cpp campaign — the two articles' tables are not interchangeable.
 - The battery and bench quality numbers are normal-length tasks. Speed at 90% of window is measured; **recall/quality at 235K tokens is not certified** — that would need needle-style probes I have not run.
 - The `6/7` parity is partly a harness ceiling (same grader quirk across three models); it cannot resolve small quality differences, and PPL remains unmeasurable on this server.

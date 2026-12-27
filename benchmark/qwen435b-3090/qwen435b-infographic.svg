@@ -15,8 +15,9 @@
   <rect width="1600" height="1000" fill="url(#bg)"/>
   <rect width="1600" height="6" fill="url(#win)"/>
 
-  <text x="40" y="56" font-size="34" font-weight="700" fill="#eef3fb">A 35B MoE doubled my dense model — and exposed my rule's hidden premise</text>
-  <text x="40" y="86" font-size="21" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · cold prompts · temp 0 · median-3 · one tuner knob: +19%, answers byte-identical</text>
+  <text x="40" y="30" font-size="13" letter-spacing="3" fill="#2ee6d6">PART 2 OF 2 · THE MECHANISM</text>
+  <text x="40" y="62" font-size="34" font-weight="700" fill="#eef3fb">One knob, one decode range, and the setup I kept</text>
+  <text x="40" y="90" font-size="20" fill="#8ea0b8">Qwen4-35B-A3B UD-IQ4_XS · 256K · one RTX 3090 · cold prompts · temp 0 · median-3 · +19% prefill from one knob · identity: battery-length, ≥16K open</text>
   <text x="1560" y="42" font-size="16" fill="#5f7086" text-anchor="end">2026-12-27 · temp 0 · median-3</text>
   <text x="1560" y="62" font-size="16" fill="#5f7086" text-anchor="end">strata 0.2.44 · engine 0.1.94</text>
 
@@ -74,7 +75,7 @@
   <!-- ============ PANEL C: decode range ============ -->
   <rect x="40" y="456" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
   <text x="64" y="488" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">THE DECODE RANGE IS THE MECHANISM</text>
-  <text x="64" y="512" font-size="15" fill="#5f7086">same weights, same config — the variable is MTP draft acceptance</text>
+  <text x="64" y="512" font-size="15" fill="#5f7086">same weights, same config — the variable is draft acceptance (engine prompt-lookup — no MTP here)</text>
 
   <line x1="280" y1="528" x2="280" y2="726" stroke="#243044"/>
   <text x="64" y="563" font-size="15" fill="#9d8bff">cold probes</text>
@@ -88,12 +89,12 @@
   <text x="651" y="705" font-size="12" font-weight="700" fill="#2ee6d6">← refuse this</text>
   <text x="651" y="719" font-size="12" fill="#2ee6d6">as "the" number</text>
 
-  <text x="64" y="750" font-size="13.5" fill="#5f7086">In-model MTP drafts (same experts, arXiv:2509.18362) — external drafts can LOSE here: 2506.20675.</text>
+  <text x="64" y="750" font-size="13.5" fill="#5f7086">Drafts: engine suffix/prompt-lookup — no draft model, every token verified. External drafts can LOSE: 2506.20675.</text>
   <text x="64" y="772" font-size="13.5" fill="#e7b75f">A single "X tok/s" headline without acceptance context is cherry-picking. Report distributions.</text>
 
   <!-- ============ PANEL D: the scheme ============ -->
   <rect x="820" y="456" width="740" height="330" rx="14" fill="#161f2e" stroke="#243044"/>
-  <text x="844" y="488" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">THE SETUP I KEPT — TWO ROLES, ONE BOX</text>
+  <text x="844" y="488" font-size="17" font-weight="700" fill="#8ea0b8" letter-spacing="2">THE SETUP I KEPT — CLOUD PLANS, ONE BOX BUILDS</text>
   <text x="844" y="510" font-size="15" fill="#5f7086">roles enforced by tooling flags, not prompt etiquette (collab v2)</text>
 
   <rect x="850" y="524" width="420" height="112" rx="12" fill="#1b2233" stroke="#9d8bff" stroke-width="1.5"/>
