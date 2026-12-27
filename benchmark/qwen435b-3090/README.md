@@ -33,11 +33,11 @@ benchmark/qwen435b-3090/
 ├── qwen435b-infographic.png         ← part 2 visual (1600×1000)
 ├── qwen435b-infographic.svg         ← its source
 ├── RESULTS.md                       ← per-run appendix: calibration, bench, battery, depth, sha256
-└── (raw artifacts — the A/B battery pair (articleparams 218.1 ↔ tuned 215.1; the xhigh-effort exploration run
-    that is *not* the A baseline is kept separately and labelled), depth CSVs incl. the trap-evidence first run,
-    calibration logs, and the identity16k-20261227-224312 test set with its script — retained locally,
-    available on request; engine logs carry host paths, which is why they are not published)
+└── AUDIT.md                         ← AUDITORS START HERE: claims ledger, both audit rounds (incl. where
+    the auditors were wrong), verification recipes, sha256 manifest of the raw set retained locally
 ```
+
+*Raw artifacts (A/B battery pair, depth CSVs, calibration logs, the identity16k test set + script) are retained locally and available on request — engine logs carry host paths. Their sha256 manifest and step-by-step verification recipes: **AUDIT.md**.*
 
 ## What is and is not certified
 
