@@ -165,7 +165,7 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
   because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
   shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
   **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.
-  Artifact (retained locally, available on request): `identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs, the test script; prompts reproducible
+  Artifact (retained locally, available on request — manifest & recipes: `AUDIT.md`): `identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs, the test script; prompts reproducible
   from fixed seed 20261227). Form: 3 prompts × 1 run per config, payload pinned identical across phases — a *pilot*; the
   A-vs-A control it lacks is covered indirectly by the determinism evidence above (cross-restart 1392/1392) and the retained
   script runs ×2 per prompt for a direct control.
