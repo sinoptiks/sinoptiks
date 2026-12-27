@@ -5,7 +5,7 @@
 (class **exact**: answers unchanged), applied at every start. Below, every metric is shown
 **baseline → tuned**. The pre-calibration baseline is preserved as the reference column.
 
-Measured: 2026-12-27. Service: `strata@qwen435b.service` (profile `~/.local/state/strata/launch/qwen435b.json`), port 5001.
+Measured: 2026-12-27. Service: `strata@qwen435b.service` (profile `qwen435b.json`), port 5001.
 
 ## Hardware / software
 
@@ -41,7 +41,7 @@ sampling:  temperature 1.0, top_p 0.95, top_k 20, min_p 0.0, reasoning_effort xh
 ## 0. Calibration — what the tuner did
 
 Run: `strata tune auto …/qwen435b.json --mode thorough --goal speed --use coding` · 29 engine runs ·
-~16 min (958 s) · work-dir `~/Documents/muse-bench/qwen435b-calibration-20261227`.
+~16 min (958 s) · work-dir `qwen435b-calibration-20261227` (logs kept with this report).
 Noise floor on this PC: 1.3%; a knob had to beat it by +3.0% to be kept.
 
 | candidate | knob | verdict |
