@@ -1,6 +1,0 @@
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-1.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/A-1.json | prompt_tokens: 26162 | completion_tokens: 1406
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-2.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/A-2.json | prompt_tokens: 26297 | completion_tokens: 1239
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-3.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/A-3.json | prompt_tokens: 26338 | completion_tokens: 1358
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-1.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/B-1.json | prompt_tokens: 26162 | completion_tokens: 1454
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-2.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/B-2.json | prompt_tokens: 26297 | completion_tokens: 1322
-done: ~/Documents/muse-bench/identity16k-20261227-224312/prompt-3.txt -> ~/Documents/muse-bench/identity16k-20261227-224312/B-3.json | prompt_tokens: 26338 | completion_tokens: 1420
