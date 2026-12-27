@@ -33,20 +33,17 @@ benchmark/qwen435b-3090/
 ├── qwen435b-infographic.png         ← part 2 visual (1600×1000)
 ├── qwen435b-infographic.svg         ← its source
 ├── RESULTS.md                       ← per-run appendix: calibration, bench, battery, depth, sha256
-└── raw/                             ← THE A/B BATTERY PAIR: battery-articleparams-baseline.json (218.1 median,
-                                       effort-null) ↔ battery-tuned.json (215.1) — plus battery-xhigh-exploration.json
-                                       (day's first run, effort xhigh: NOT the A/B baseline; a second audit tripped
-                                       on exactly this mispairing, see Part 2 Act I). Depth CSVs (incl. the
-                                       trap-evidence first run), calibration logs (tar.gz), NemoChonk Strata-run
-                                       master.log, identity16k-20261227-224312/ (26K identity pilot + script:
-                                       6 responses, VERDICT.md FAIL, engine logs, exact prompts, run_identity_16k.sh)
+└── (raw artifacts — the A/B battery pair (articleparams 218.1 ↔ tuned 215.1; the xhigh-effort exploration run
+    that is *not* the A baseline is kept separately and labelled), depth CSVs incl. the trap-evidence first run,
+    calibration logs, and the identity16k-20261227-224312 test set with its script — retained locally,
+    available on request; engine logs carry host paths, which is why they are not published)
 ```
 
 ## What is and is not certified
 
-- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length on the matched request-params pair** (21/21 finals *and* 21/21 reasoning streams; the second audit's 6/21 alarm was a mispaired xhigh-effort run — both files ship, pairing documented); the measured **identity boundary** (at ~26K prompts, single-run pilot: byte-divergence past a 5–18% shared prefix, identical conclusions in 3/3 probes — `raw/identity16k-20261227-224312/`); determinism (every battery task stable across 3 reps 7/7 in both files; cross-restart reasoning prefix 1392/1392); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
+- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length on the matched request-params pair** (21/21 finals *and* 21/21 reasoning streams; the second audit's 6/21 alarm was a mispaired xhigh-effort run — both files retained and labelled, pairing documented); the measured **identity boundary** (at ~26K prompts, single-run pilot: byte-divergence past a 5–18% shared prefix, identical conclusions in 3/3 probes — artifact set retained locally); determinism (every battery task stable across 3 reps 7/7 in both files; cross-restart reasoning prefix 1392/1392); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
 - **Not certified:** recall/quality at 235K tokens; perplexity (no `prompt_logprobs` on this server); the exact-bus-limit claim (the 2550–2797 ceiling is *observed*, not a bus measurement); the 80–90% cloud-token saving is a billing estimate, not a controlled A/B; any cross-box generalization.
-- **Retention note:** the standard-bench raw JSON was not retained (numbers transcribed live); everything else listed in `raw/` is the actual artifact set.
+- **Retention note:** the standard-bench raw JSON was not retained (numbers transcribed live). The battery JSONs, depth CSVs, calibration logs and the identity-test set are retained locally and available on request — engine logs contain host-specific paths, which is why the raw set is not published here.
 - **Cross-article caution:** the chonk.cpp cold campaign used `drop_caches`; this campaign does not (weights pinned; cold = unique-nonce prompts). Do not mix the tables.
 
 *Previous article in the series: "Smaller file, slower model: a 95B MoE on a single RTX 3090" — the rule under revision here.*
