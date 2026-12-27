@@ -154,10 +154,11 @@ The "MoE loses on re-prefill" rule from the NemoChonk article does **not** trans
 
 - **Post-calibration**, but the gain is one knob: prefill chunking. Decode, KV layout, expert cache and the
   CPU-control thread were all tested and stayed within noise — nothing else moved.
-- **Exact is verified at battery length, not yet at long prompts**: all 21 battery reps are byte-identical to baseline, and bench quality
-  is 11/12 both. Battery prompts fit the old 4096 chunk, so **byte-identity at ≥16K prompts is an open check** (the external audit
-  caught this scope error): run one 16K battery-style prompt ×3 under baseline and tuned preset, diff bytes. Until then, "exact"
-  at long prompts is expected (temp 0; chunking changes batch boundaries, not attention math) but unmeasured.
+- **Identity boundary — the open check was run and answered (27 Dec night):** at battery length tuned = baseline byte-for-byte (21/21),
+  because ≤4K prompts fit one chunk in both configs. At **~26K tokens the byte-identity FAILS**: 3/3 pairs diverge past a 5–18%
+  shared prefix (different completion lengths), while reaching the **same conclusion in 3/3 probes**. Class `exact` is therefore a
+  **within-one-chunk guarantee** — batch shape changes FP reduction order, greedy flips a token, everything after diverges.
+  Artifact: `raw/identity16k-20261227-224312/` (VERDICT.md, 6 responses, engine logs; prompts reproducible from fixed seed 20261227).
 - **No PPL.** The server exposes no `prompt_logprobs`; perplexity stays unmeasured, same as the last article.
 - **Bench contention.** The tuned standard bench ran with the live OMP session on the same engine, so its numbers
   are a conservative floor; the tuner's exclusive long-prompt prefill (7248 tok/s) is the clean upper reference.

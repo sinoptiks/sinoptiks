@@ -7,7 +7,7 @@
 | | |
 |---|---|
 | **[Part 1 — Two species: the rule, the wall, the doubling](PART-1-two-species.md)** | The physics (streaming vs resident MoE, with the residency evidence being the engine's own startup accounting: all 10 240 experts resident, 16.25 GiB VRAM), the streaming kind measured on **two engines** (Mistral NemoChonk-Nano 95B: chonk.cpp + Strata; observed ceiling **2550–2797 t/s**), Qwen4's doubling **at baseline** (6708 vs 2548–3586 prefill, 218.1 vs ~111 decode), and the depth audit (CPT trap: every probe was 10% shallow; table re-shot). Infographic: `qwen435b-part1-infographic.png`. |
-| **[Part 2 — One knob, a byte-identical proof, and the setup I kept](PART-2-tuner-scheme.md)** | The auto-tuner's single knob (`--prefill auto:32768`, **+19%**, class `exact` — 21/21 battery answers byte-identical; **byte-identity at ≥16K prompts is an explicitly open check**), why decode is a **range** (145–330 t/s; drafter = engine prompt-lookup, acceptance-driven), and the two-role production setup: cloud architect (DeepSeek V4.1 Flash 1214, read-only tools; injection can travel via plans, mitigated Builder-side) + local builder (Qwen4), **−80–90% cloud tokens (billing estimate, not a controlled run)**. Infographic: `qwen435b-infographic.png`. |
+| **[Part 2 — One knob, a byte-identical proof, and the setup I kept](PART-2-tuner-scheme.md)** | The auto-tuner's single knob (`--prefill auto:32768`, **+19%**, class `exact` — 21/21 battery answers byte-identical; **the dedicated 26K test then ran: same conclusions 3/3, different bytes — `exact` is a within-one-chunk class**), why decode is a **range** (145–330 t/s; drafter = engine prompt-lookup, acceptance-driven), and the two-role production setup: cloud architect (DeepSeek V4.1 Flash 1214, read-only tools; injection can travel via plans, mitigated Builder-side) + local builder (Qwen4), **−80–90% cloud tokens (billing estimate, not a controlled run)**. Infographic: `qwen435b-infographic.png`. |
 
 ## Headline numbers (one table, for the auditor)
 
@@ -17,7 +17,7 @@
 | NemoChonk-Nano 95B — **streaming**, chonk.cpp best pack | 1472–2262 | 78 → ~165 (in-model MTP) | 6/7 | 22–26 Dec, drop_caches |
 | NemoChonk-Nano 95B — **streaming**, Strata Ultra pinned | **2550** long-prompt best (2797 at 4K) | 52.9 → 128.8 (DMTP5) | — | 26 Dec |
 | **Qwen4-35B-A3B — resident, baseline** | **6708** (16K bench) · 5055–6088 (depth 90→30%) | **218.1** (battery median) | 6/7 | 27 Dec |
-| **Qwen4-35B-A3B — resident, tuned (+11.6–20.6%)** | **6082–7487** | 215.4 (battery-identical answers to baseline; ≥16K check open) | 6/7 | 27 Dec |
+| **Qwen4-35B-A3B — resident, tuned (+11.6–20.6%)** | **6082–7487** | 215.4 (battery answers byte-identical; at 26K: same conclusions, different bytes) | 6/7 | 27 Dec |
 
 Decode on the resident MoE is content-dependent (prompt-lookup draft acceptance 53→72% ⇒ 203→330 t/s live); the single-number columns are medians, the ranges are in Part 2.
 
@@ -34,13 +34,15 @@ benchmark/qwen435b-3090/
 ├── qwen435b-infographic.svg         ← its source
 ├── RESULTS.md                       ← per-run appendix: calibration, bench, battery, depth, sha256
 └── raw/                             ← battery JSONs (baseline + tuned), depth CSVs (incl. the trap-evidence
-                                       first run), qwen435b calibration logs (tar.gz), NemoChonk Strata-run master.log
+                                       first run), qwen435b calibration logs (tar.gz), NemoChonk Strata-run
+                                       master.log, identity16k-20261227-224312/ (the 26K byte-identity test:
+                                       6 responses, VERDICT.md FAIL, engine logs, reproducible prompts)
 ```
 
 ## What is and is not certified
 
-- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length** (21/21 byte-identical); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
-- **Open / not certified:** byte-identity at **≥16K prompts** (the audit caught that battery prompts fit the old chunk — the new path barely runs there; test recipe in Part 2 Act I); recall/quality at 235K tokens; perplexity (no `prompt_logprobs` on this server); the exact-bus-limit claim (the 2550–2797 ceiling is *observed*, not a bus measurement); the 80–90% cloud-token saving is a billing estimate, not a controlled A/B; any cross-box generalization.
+- **Certified:** speeds above (engine-side counters + wall-clock agreeing <0.5%); tuned-vs-baseline answer identity **at battery length** (21/21 byte-identical) and the measured **identity boundary** (at ~26K prompts: byte-divergence past a 5–18% shared prefix, identical conclusions in 3/3 probes — `raw/identity16k-20261227-224312/`); tuner methodology (noise floor 1.3%, +3.0% keep-bar, 3/3 rounds); depth-probe landing accuracy (±0.2%, max 0.16%); residency as the engine reports it (full expert-cache coverage in the startup journal).
+- **Not certified:** recall/quality at 235K tokens; perplexity (no `prompt_logprobs` on this server); the exact-bus-limit claim (the 2550–2797 ceiling is *observed*, not a bus measurement); the 80–90% cloud-token saving is a billing estimate, not a controlled A/B; any cross-box generalization.
 - **Retention note:** the standard-bench raw JSON was not retained (numbers transcribed live); everything else listed in `raw/` is the actual artifact set.
 - **Cross-article caution:** the chonk.cpp cold campaign used `drop_caches`; this campaign does not (weights pinned; cold = unique-nonce prompts). Do not mix the tables.
 
